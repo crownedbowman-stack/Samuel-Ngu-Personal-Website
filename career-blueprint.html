@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Career Advantage Blueprint | Align360</title>
+<meta name="description" content="Build your Career Advantage Blueprint online in one sitting: your value in plain words, your evidence, where AI fits your work, where you could go, and your next 30 days.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Samuel Ngu">
+<meta property="og:url" content="https://samuelngu.com/career-blueprint">
+<meta property="og:title" content="The Career Advantage Blueprint | Align360">
+<meta property="og:description" content="Five short steps you can finish in one sitting. Say what you are good at, show the proof, and plan your next 30 days.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#1B0A24;--card:#2A1235;--gold:#D9B77A;--gold2:#B8873F;--mag:#7E1A4C;--mauve:#9A4A78;--ink:#2A1F2E;--soft:#F5EEF4;--line:#D9C9D6;--light:#FBF8FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',Arial,sans-serif;color:var(--ink);background:var(--light);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.brand{font-family:'Cinzel',Georgia,serif;letter-spacing:.42em;font-size:15px;color:var(--gold)}
+.k{font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--mauve)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.1;color:var(--dark)}
+.hidden{display:none!important}
+.top{background:radial-gradient(ellipse at 15% 0%,#33153F 0%,#1B0A24 62%);color:#FBF8FB;border-bottom:4px solid var(--gold)}
+.top .bar{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.top .bar a{font-size:14px;color:#D9C9DE;text-decoration:none;letter-spacing:.04em}
+.top .bar a:hover{color:var(--gold)}
+.intro{padding:20px 0 70px}
+.intro .k{color:var(--gold);margin-bottom:14px}
+.intro h1{font-size:62px;color:#FBF8FB;margin-bottom:16px;max-width:760px}
+.intro .sub{font-size:20px;color:#E9DFE9;max-width:620px;margin-bottom:30px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.chips span{border:1px solid #4A2A5A;background:rgba(255,255,255,.05);padding:10px 16px;font-size:15px;color:#E9DFE9}
+.chips b{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);font-weight:500;margin-right:6px}
+.btn{font:inherit;font-weight:600;font-size:17px;letter-spacing:.04em;background:var(--gold);color:var(--dark);border:0;padding:16px 28px;cursor:pointer;border-radius:2px;text-decoration:none;display:inline-block;transition:transform .15s,background .15s}
+.btn:hover{background:#E6C78F;transform:translateY(-1px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn.mag{background:var(--mag);color:#fff}.btn.mag:hover{background:#94235C}
+.btn.ghost{background:transparent;color:var(--mag);border:1px solid var(--mag)}.btn.ghost:hover{background:var(--soft)}
+.intro .fine{font-size:14px;color:#BFA9BB;margin-top:16px;max-width:600px}
+.steps{background:#fff;border-bottom:1px solid var(--line)}
+.steps .wrap{padding-top:44px;padding-bottom:48px}
+.steps h2{font-size:34px;margin:6px 0 22px}
+.slist{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.slist div{border:1px solid var(--line);border-top:3px solid var(--mag);background:var(--light);padding:14px 14px 16px}
+.slist b{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold2);font-weight:500;display:block;line-height:1}
+.slist strong{display:block;font-weight:600;font-size:15.5px;margin:6px 0 3px;line-height:1.25}
+.slist span{font-size:14px;color:#6B5B70;line-height:1.35;display:block}
+
+/* builder */
+.build{padding:34px 0 70px}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.prog .t{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mauve);font-weight:500;white-space:nowrap}
+.prog .bar2{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .bar2 i{display:block;height:100%;background:var(--mag);width:0;transition:width .3s}
+.bgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start}
+.qcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--mag);padding:32px 34px 30px}
+.qcard .num{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold2)}
+.qcard h2{font-size:44px;margin:2px 0 10px}
+.qcard .why{font-size:17.5px;color:#4A3A52;margin-bottom:22px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:var(--mauve);margin-bottom:14px}
+label.f small{text-transform:none;letter-spacing:0;font-weight:400;font-size:14px;color:#6B5B70}
+input[type=text],input[type=email],textarea{font:inherit;font-size:16.5px;padding:12px 14px;border:1px solid #B9A8B6;background:#fff;color:var(--ink);width:100%;border-radius:2px;letter-spacing:0;text-transform:none;line-height:1.45}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid rgba(217,183,122,.55);border-color:var(--gold2)}
+.sent{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.sent .lead{grid-column:1/-1;font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--dark);margin-bottom:2px}
+.ex{background:var(--soft);border-left:4px solid var(--gold2);padding:14px 18px;font-size:16px;color:#3A2A42;margin:6px 0 20px}
+.ex b{display:block;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mauve);margin-bottom:4px;font-weight:600}
+.note{font-size:15px;margin:-6px 0 14px;padding:8px 12px;border-left:3px solid var(--gold2);background:#FFF6E6;color:#6B4E12}
+.note.tip{background:var(--soft);color:#4A3A52;border-left-color:var(--mauve)}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.res-block{border:1px solid var(--line);padding:16px 18px 4px;margin-bottom:16px;background:var(--light)}
+.res-block h3{font-size:24px;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
+.chips2 button{font:inherit;font-size:14.5px;background:#fff;border:1px solid var(--line);color:#4A3A52;padding:7px 12px;cursor:pointer;border-radius:999px}
+.chips2 button:hover{border-color:var(--mag);color:var(--mag)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px}
+.nav .hint{font-size:14.5px;color:#6B5B70;flex:1;text-align:center}
+.side{position:sticky;top:18px}
+.side .pv{background:var(--dark);color:#FBF8FB;border-top:3px solid var(--gold);padding:22px 22px 18px}
+.side .pv h3{font-size:26px;color:var(--gold);margin-bottom:12px}
+.pvb{margin-bottom:14px}
+.pvb h4{font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#BFA9BB;font-weight:600;margin-bottom:3px}
+.pvb p,.pvb li{font-size:15px;color:#F0E8F0;line-height:1.45}
+.pvb ul{list-style:none}
+.pvb .em{color:#8E7A94;font-style:italic}
+.side .mob{display:none}
+
+/* gate */
+.gate{padding:44px 0 80px}
+.gcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.gcard h2{font-size:44px;margin:6px 0 12px}
+.gcard p{color:#4A3A52;font-size:17.5px;margin-bottom:12px}
+.gcard ul{list-style:none;margin:14px 0 0}
+.gcard li{padding:7px 0 7px 26px;position:relative;font-size:16.5px;color:#2A1F2E}
+.gcard li:before{content:"";position:absolute;left:2px;top:15px;width:10px;height:10px;background:var(--gold2);transform:rotate(45deg)}
+form{display:flex;flex-direction:column;gap:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:#4A3A52;margin:6px 0 4px}
+.chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--mag);flex:none}
+.micro{font-size:13.5px;color:#6B5B70}
+.err{color:#A3153F;font-size:14.5px;min-height:1.2em;margin-bottom:4px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+
+/* final */
+.res{padding:40px 0 30px}
+.printhead{display:none}
+.warn{background:#FFF6E6;border:1px solid #E8D3A3;padding:12px 16px;font-size:15px;color:#6B4E12;margin-bottom:16px}
+.rhero{background:radial-gradient(ellipse at 15% 0%,#33153F 0%,#1B0A24 62%);color:#FBF8FB;padding:40px 44px 36px;border-bottom:4px solid var(--gold)}
+.rhero .k{color:var(--gold);margin-bottom:10px}
+.rhero blockquote{font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1.18;color:#FBF8FB;max-width:860px;margin-bottom:18px}
+.rhero blockquote.em{color:#8E7A94;font-style:italic}
+.rhero .btn{padding:11px 20px;font-size:15px}
+.sec-t{font-size:34px;margin:38px 0 6px}
+.sec-s{font-size:17px;color:#6B5B70;margin-bottom:16px;max-width:720px}
+.checks{background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold2);padding:20px 26px;margin-top:22px}
+.checks h3{font-size:28px;margin-bottom:8px}
+.checks ul{list-style:none}
+.checks li{padding:5px 0 5px 20px;position:relative;font-size:16.5px}
+.checks li:before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;background:var(--gold2);transform:rotate(45deg)}
+.checks li.good:before{background:#3F7A5A}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+th{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mauve);text-align:left;padding:12px 16px;background:var(--soft);font-weight:600}
+td{padding:14px 16px;border-top:1px solid var(--line);vertical-align:top;font-size:16.5px}
+td.n{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold2);width:48px}
+td .em,.em{color:#9B8AA1;font-style:italic}
+.ai2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:#fff;border:1px solid var(--line);border-top:3px solid var(--mag);padding:18px 22px}
+.box h4{font-family:'Jost',sans-serif;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mauve);font-weight:600;margin-bottom:6px}
+.wk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cta{background:var(--dark);color:#FBF8FB;margin:36px 0 10px;padding:34px 40px;display:grid;grid-template-columns:1.3fr auto;gap:30px;align-items:center;border-top:3px solid var(--gold)}
+.cta h3{font-size:36px;color:#FBF8FB;margin-bottom:8px}
+.cta p{font-size:17px;color:#E9DFE9;max-width:560px}
+.cta .btns{display:flex;flex-direction:column;gap:10px}
+.cta .btn.alt{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.cta .btn.alt:hover{background:rgba(217,183,122,.12)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.nums div{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold2);padding:16px 16px}
+.nums b{font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--mag);font-weight:500;display:block;line-height:1}
+.nums span{font-size:14.5px;color:#4A3A52;line-height:1.4;display:block;margin-top:6px}
+.srcs{font-size:13px;color:#6B5B70;margin-top:12px;line-height:1.5}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 8px}
+.disc{font-size:13.5px;color:#6B5B70;max-width:860px;margin-top:20px;line-height:1.5}
+footer{background:#14061b;color:#BFA9BB;padding:28px 0;font-size:14px;margin-top:40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{text-underline-offset:3px;color:#D9C9DE}
+footer .brand{font-size:13px}
+
+@media(max-width:900px){
+ body{font-size:16.5px}
+ .intro h1{font-size:42px}.slist{grid-template-columns:1fr 1fr}
+ .bgrid{grid-template-columns:1fr}.side{position:static}.side .pv{display:none}.side .mob{display:block}
+ .side .mob summary{cursor:pointer;font-weight:500;color:var(--mag);padding:12px 0}
+ .side .mob .pv{display:block;margin-top:6px}
+ .qcard{padding:24px 20px}.qcard h2{font-size:36px}
+ .sent,.row3,.two{grid-template-columns:1fr}
+ .nav .hint{display:none}
+ .gcard{grid-template-columns:1fr;padding:24px 20px;gap:24px}.gcard h2{font-size:36px}
+ .rhero{padding:28px 22px}.rhero blockquote{font-size:30px}
+ .ai2,.wk,.nums{grid-template-columns:1fr}
+ .cta{grid-template-columns:1fr;padding:26px 22px}
+ .tbl{overflow-x:auto}table{min-width:560px}
+}
+@media print{
+ body{background:#fff;font-size:11.5pt}
+ .top,.intro,.steps,.build,.gate,.acts,.cta,footer,.warn,.noprint{display:none!important}
+ .printhead{display:block;border-bottom:2px solid var(--dark);padding-bottom:10px;margin-bottom:14px}
+ .printhead .brand{color:var(--dark);font-size:13px}
+ .printhead p{font-size:11pt;color:#4A3A52;margin-top:4px}
+ .res{padding:0}.wrap{max-width:none;padding:0}
+ .rhero,.th,th,.nums div{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .rhero{padding:22px 24px}.rhero blockquote{font-size:28px}
+ .checks,.box,tr,.nums div{break-inside:avoid}
+ .sec-t{margin-top:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <div class="bar"><span class="brand">ALIGN360</span><a href="/foryou">The free masterclass</a></div>
+  <section class="intro" id="intro">
+   <div class="k">Career Advantage Masterclass</div>
+   <h1>The Career Advantage Blueprint</h1>
+   <p class="sub">Say what you are good at. Show the proof. Plan your next 30 days. Five short steps you can finish in one sitting, and your finished Blueprint appears the moment you are done.</p>
+   <div class="chips"><span><b>5</b>short steps</span><span><b>3</b>results to prove</span><span><b>30</b>days to your next moves</span></div>
+   <button class="btn" id="start">Start my Blueprint</button>
+   <p class="fine">What you write stays on your device. We never see it. It is a worksheet for your own planning, and it does not promise a job, a raise or a promotion.</p>
+  </section>
+ </div>
+</header>
+
+<main>
+ <section class="steps" id="steps">
+  <div class="wrap">
+   <div class="k">What you will build</div>
+   <h2>One page that says what you are worth.</h2>
+   <div class="slist">
+    <div><b>01</b><strong>Your value, in plain words</strong><span>One sentence</span></div>
+    <div><b>02</b><strong>Your evidence</strong><span>Three results</span></div>
+    <div><b>03</b><strong>Where AI fits your work</strong><span>One task, one boundary</span></div>
+    <div><b>04</b><strong>Where you could go</strong><span>Three paths</span></div>
+    <div><b>05</b><strong>Your next 30 days</strong><span>Four small moves</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="build hidden" id="build">
+  <div class="wrap">
+   <div class="prog"><span class="t" id="ptext">Step 1 of 5</span><div class="bar2"><i id="pbar"></i></div></div>
+   <div class="bgrid">
+    <div>
+     <div class="qcard" id="card"></div>
+     <div class="nav">
+      <button class="btn ghost" id="prev">Back</button>
+      <span class="hint" id="hint"></span>
+      <button class="btn mag" id="next">Next step</button>
+     </div>
+    </div>
+    <aside class="side" aria-label="Your Blueprint so far">
+     <div class="pv" id="pv"></div>
+     <details class="mob"><summary>See my Blueprint so far</summary><div class="pv" id="pv2"></div></details>
+    </aside>
+   </div>
+  </div>
+ </section>
+
+ <section class="gate hidden" id="gate">
+  <div class="wrap">
+   <div class="gcard">
+    <div>
+     <div class="k">All five steps done</div>
+     <h2>Your Blueprint is ready.</h2>
+     <p>Tell us who you are and you will see your Blueprint right away, on this page.</p>
+     <ul>
+      <li>Your value sentence, ready to copy into a profile or resume</li>
+      <li>Your three results laid out, with a quick check on each</li>
+      <li>Your AI boundary, your three paths and your 30-day plan</li>
+      <li>A copy you can save as a PDF</li>
+     </ul>
+    </div>
+    <form id="gform" novalidate>
+     <label class="f">Your name<input type="text" name="name" autocomplete="name"></label>
+     <label class="f">Email<input type="email" name="email" autocomplete="email"></label>
+     <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></div>
+     <label class="chk"><input type="checkbox" name="consent"><span>Show me my Blueprint and send me news about the free masterclass. I agree to receive occasional updates from Align360 and can unsubscribe at any time.</span></label>
+     <div class="err" id="gerr" role="alert"></div>
+     <button class="btn mag" type="submit" id="gbtn">Show my Blueprint</button>
+     <p class="micro">We save only your name and email. What you wrote in the steps stays on your device and is never sent to us. Your information is not sold.</p>
+    </form>
+   </div>
+  </div>
+ </section>
+
+ <section class="res hidden" id="res">
+  <div class="wrap">
+   <div class="printhead"><div class="brand">ALIGN360</div><p id="phtxt"></p></div>
+   <div class="warn hidden" id="savewarn">We could not save your details just now, but your Blueprint is below. You can still save it as a PDF.</div>
+   <div id="final"></div>
+   <div class="cta">
+    <div>
+     <h3>Make it work for you.</h3>
+     <p>Save your spot for the free Career Advantage Masterclass, live Tuesday, December 15 at 6:00 pm Arizona. We will show how to put this on paper, and what the evidence says about AI and jobs.</p>
+    </div>
+    <div class="btns">
+     <a class="btn" href="/foryou">Save my spot for the masterclass</a>
+     <a class="btn alt" href="https://align360.io" target="_blank" rel="noopener">See your full picture in Align</a>
+    </div>
+   </div>
+   <div class="acts noprint">
+    <button class="btn mag" id="print">Save my Blueprint as a PDF</button>
+    <button class="btn ghost" id="edit">Edit my answers</button>
+   </div>
+   <p class="disc">A worksheet for your own planning, not career, legal or financial advice. It does not promise a job, income or promotion. Statistics are from the sources listed and describe groups, not you. Align360 detects signals associated with patterns; it does not predict outcomes. &copy; Align360.</p>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap"><span class="brand">ALIGN360</span><span>&copy; Align360 &middot; <a href="https://align360.io">align360.io</a></span></div>
+</footer>
+
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+ var D={who:'',what:'',how:'',ev:[{did:'',part:'',res:''},{did:'',part:'',res:''},{did:'',part:'',res:''}],task:'',keep:'',paths:[{role:'',matter:'',learn:''},{role:'',matter:'',learn:''},{role:'',matter:'',learn:''}],wk:['','','','']};
+ var step=0, info={}, skip=/[?&]from=signup/.test(location.search);
+ var HASNUM=/\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twice|half|double|triple|dozen|hundred|thousand)\b/i;
+ var HEDGE=/\b(just|only|helped with|helped out|tried to|sort of|kind of|a little|sorry)\b/i;
+ var STEPS=['Your value, in plain words','Your evidence','Where AI fits your work','Where you could go','Your next 30 days'];
+ var IDEAS=['Put your value sentence in your profile headline.','Rewrite your top three resume bullets.','Message two people in the paths you listed.','Ask one person who knows your work what you do best.'];
+
+ function ta(id,lab,val,ph,small){return '<label class="f">'+lab+(small?'<small>'+small+'</small>':'')+'<textarea data-k="'+id+'" placeholder="'+esc(ph||'')+'">'+esc(val)+'</textarea></label>'}
+ function inp(id,lab,val,ph){return '<label class="f">'+lab+'<input type="text" data-k="'+id+'" value="'+esc(val)+'" placeholder="'+esc(ph||'')+'"></label>'}
+
+ function stepHTML(){
+  var h='<div class="num">0'+(step+1)+'</div><h2>'+STEPS[step]+'.</h2>';
+  if(step===0){
+   h+='<p class="why">Your title says where you sit. Your value says what got better because you were there. Fill in the blanks, then say it out loud. If it sounds like you, keep it.</p>'+
+   '<div class="sent"><div class="lead">I help ... get ... by ...</div>'+inp('who','Who you help','','new analysts')+inp('what','What they get','','productive in a month')+inp('how','How you do it','','turning messy handoffs into clear, written steps')+'</div><div id="n0"></div>'+
+   '<div class="ex"><b>Example</b>I help new analysts get productive in a month by turning messy handoffs into clear, written steps.</div>';
+  }else if(step===1){
+   h+='<p class="why">Pick three results you can point to. For each one, say what you did, what your part was, and what changed. Add a number if you have one: time, money, mistakes, people or speed.</p>';
+   for(var i=0;i<3;i++){h+='<div class="res-block"><h3>Result '+(i+1)+'</h3><div class="row3">'+ta('ev'+i+'did','What I did',D.ev[i].did,'')+ta('ev'+i+'part','My part',D.ev[i].part,'')+ta('ev'+i+'res','What changed',D.ev[i].res,'')+'</div><div id="n1_'+i+'"></div></div>'}
+   h+='<div class="ex"><b>Before</b>Supported the operations team with reporting, documentation, and onboarding of new analysts.</div><div class="ex"><b>After</b>Wrote down the handoffs between teams so a new analyst could run them in a month. Led the partner onboarding redesign. Two of three milestones landed on time.</div>'+
+   '<div class="note tip">Two quick checks. Do not say sorry in advance: words like &ldquo;just,&rdquo; &ldquo;only&rdquo; and &ldquo;helped with&rdquo; hide what you did. And know every line: if you could not talk about it for two minutes in an interview, rewrite it.</div>';
+  }else if(step===2){
+   h+='<p class="why">Employers want to know how you use AI tools. They also want to know how you think. Be specific and honest. Show that you check the work.</p><div class="two">'+
+   ta('task','One task I use AI for',D.task,'')+ta('keep','One thing I will not hand over',D.keep,'')+'</div>'+
+   '<div class="ex"><b>Example</b>Used an AI assistant to write first drafts of reports. Checked every number before sharing. Prep time dropped, and I made the final call.</div>';
+  }else if(step===3){
+   h+='<p class="why">List three paths. Make one of them close to what you do now. Think about the work, not only the title. Ask: which of my results would matter there?</p>';
+   for(var j=0;j<3;j++){h+='<div class="res-block"><h3>Path '+(j+1)+(j===2?' (close to now)':'')+'</h3><div class="row3">'+ta('p'+j+'role','Role or path',D.paths[j].role,'')+ta('p'+j+'matter','Which of my results matter there?',D.paths[j].matter,'')+ta('p'+j+'learn','One thing to learn or show',D.paths[j].learn,'')+'</div></div>'}
+  }else{
+   h+='<p class="why">Four small moves, one a week. Small and done beats big and stuck. Tap an idea to add it to the next empty week, then make it your own.</p><div class="chips2" id="ideas">'+IDEAS.map(function(t,i){return '<button type="button" data-i="'+i+'">'+esc(t)+'</button>'}).join('')+'</div><div class="two">'+
+   [0,1,2,3].map(function(w){return ta('w'+w,'Week '+(w+1),D.wk[w],'')}).join('')+'</div>';
+  }
+  return h;
+ }
+
+ function setVal(k,v){
+  var m;
+  if(k==='who'||k==='what'||k==='how'||k==='task'||k==='keep'){D[k]=v}
+  else if(m=k.match(/^ev(\d)(did|part|res)$/)){D.ev[+m[1]][m[2]]=v}
+  else if(m=k.match(/^p(\d)(role|matter|learn)$/)){D.paths[+m[1]][m[2]]=v}
+  else if(m=k.match(/^w(\d)$/)){D.wk[+m[1]]=v}
+ }
+
+ function liveNotes(){
+  if(step===0){var t=[D.who,D.what,D.how].join(' ');$('n0').innerHTML=HEDGE.test(t)?'<div class="note">Words like &ldquo;just,&rdquo; &ldquo;only&rdquo; and &ldquo;helped with&rdquo; hide what you do. Say it plainly.</div>':''}
+  if(step===1){for(var i=0;i<3;i++){var e=D.ev[i],n=[],all=[e.did,e.part,e.res].join(' ');
+    if(HEDGE.test(all))n.push('<div class="note">Words like &ldquo;just,&rdquo; &ldquo;only&rdquo; and &ldquo;helped with&rdquo; hide what you did. Say what you did and what changed. Then stop.</div>');
+    if(e.res.trim().length>8&&!HASNUM.test(e.res))n.push('<div class="note tip">Add a number if you have one: time, money, mistakes, people or speed.</div>');
+    var el=$('n1_'+i);if(el)el.innerHTML=n.join('')}}
+ }
+
+ function pvHTML(){
+  var em=function(s,ph){return s&&s.trim()?esc(s):'<span class="em">'+ph+'</span>'};
+  var val=(D.who||D.what||D.how)?'I help '+em(D.who,'(who)')+' get '+em(D.what,'(what)')+' by '+em(D.how,'(how)')+'.':'<span class="em">Your value sentence will appear here.</span>';
+  var h='<h3>Your Blueprint so far</h3><div class="pvb"><h4>Your value</h4><p>'+val+'</p></div>';
+  h+='<div class="pvb"><h4>Your evidence</h4><ul>'+D.ev.map(function(e,i){var s=[e.did,e.res].filter(function(x){return x.trim()}).join(' → ');return '<li>'+(i+1)+'. '+(s?esc(s):'<span class="em">Not yet</span>')+'</li>'}).join('')+'</ul></div>';
+  h+='<div class="pvb"><h4>AI and your work</h4><p>'+em(D.task,'Not yet')+'</p></div>';
+  h+='<div class="pvb"><h4>Paths</h4><ul>'+D.paths.map(function(p,i){return '<li>'+(i+1)+'. '+em(p.role,'Not yet')+'</li>'}).join('')+'</ul></div>';
+  h+='<div class="pvb"><h4>Next 30 days</h4><ul>'+D.wk.map(function(w,i){return '<li>W'+(i+1)+': '+em(w,'Not yet')+'</li>'}).join('')+'</ul></div>';
+  return h;
+ }
+ function pv(){var h=pvHTML();$('pv').innerHTML=h;$('pv2').innerHTML=h}
+
+ function render(){
+  $('card').innerHTML=stepHTML();
+  $('ptext').textContent='Step '+(step+1)+' of 5';
+  $('pbar').style.width=(step/5*100)+'%';
+  $('next').textContent=step===4?'Finish my Blueprint':'Next step';
+  $('hint').textContent='Skip anything you are unsure about. You can come back.';
+  liveNotes();pv();
+ }
+ $('card').addEventListener('input',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-k');if(!k)return;setVal(k,e.target.value);liveNotes();pv()});
+ $('card').addEventListener('click',function(e){
+  var b=e.target.closest('#ideas button');if(!b)return;
+  var idx=D.wk.findIndex(function(w){return !w.trim()});if(idx<0)idx=3;
+  D.wk[idx]=IDEAS[+b.dataset.i];
+  var t=$('card').querySelector('textarea[data-k="w'+idx+'"]');if(t)t.value=D.wk[idx];pv();
+ });
+
+ function show(id){['build','gate','res'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)});var i=(id==null);$('intro').classList.toggle('hidden',!i);$('steps').classList.toggle('hidden',!i)}
+ function go(id){show(id);window.scrollTo({top:0,behavior:'smooth'})}
+ $('start').addEventListener('click',function(){step=0;go('build');render()});
+ $('prev').addEventListener('click',function(){if(step===0){go(null);return}step--;render();window.scrollTo({top:0,behavior:'smooth'})});
+ $('next').addEventListener('click',function(){
+  if(step<4){step++;render();window.scrollTo({top:0,behavior:'smooth'})}
+  else if(info.name||skip){renderFinal();go('res')}else go('gate');
+ });
+
+ function cell(s,ph){return s&&s.trim()?esc(s):'<span class="em">'+(ph||'Not filled in')+'</span>'}
+ function renderFinal(){
+  var hasV=D.who.trim()||D.what.trim()||D.how.trim();
+  var vs=hasV?'I help '+esc(D.who||'...')+' get '+esc(D.what||'...')+' by '+esc(D.how||'...')+'.':'';
+  $('phtxt').textContent='Career Advantage Blueprint'+(info.name?' for '+info.name:'')+' · '+new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+  var chk=[];
+  D.ev.forEach(function(e,i){var all=[e.did,e.part,e.res].join(' ');
+   if(!all.trim()){chk.push(['Result '+(i+1)+' is empty. Three results is the goal, so add one when you can.',0]);return}
+   if(HEDGE.test(all))chk.push(['Result '+(i+1)+' uses a word like “just,” “only” or “helped with.” Say what you did and what changed, then stop.',0]);
+   else if(e.res.trim()&&!HASNUM.test(e.res))chk.push(['Result '+(i+1)+' has no number yet. Add one if you have it: time, money, mistakes, people or speed.',0]);
+   else if(e.res.trim())chk.push(['Result '+(i+1)+' reads clearly. Make sure you can talk about it for two minutes.',1]);
+  });
+  if(HEDGE.test([D.who,D.what,D.how].join(' ')))chk.push(['Your value sentence has a hedging word. Say it plainly.',0]);
+  if(!D.keep.trim())chk.push(['Add one thing you will not hand over to AI. It shows employers how you think.',0]);
+  var h='<div class="rhero"><div class="k">Your value, in plain words</div>'+(hasV?'<blockquote id="vq">'+vs+'</blockquote><button class="btn noprint" id="copyv" type="button">Copy my sentence</button>':'<blockquote class="em">You have not written your value sentence yet. Use Edit my answers to add it.</blockquote>')+'</div>';
+  if(chk.length)h+='<div class="checks"><h3>Before you use it</h3><ul>'+chk.map(function(c){return '<li class="'+(c[1]?'good':'')+'">'+esc(c[0])+'</li>'}).join('')+'</ul></div>';
+  h+='<h2 class="sec-t">Your evidence</h2><div class="tbl"><table><thead><tr><th></th><th>What I did</th><th>My part</th><th>What changed</th></tr></thead><tbody>'+D.ev.map(function(e,i){return '<tr><td class="n">'+(i+1)+'</td><td>'+cell(e.did)+'</td><td>'+cell(e.part)+'</td><td>'+cell(e.res)+'</td></tr>'}).join('')+'</tbody></table></div>';
+  h+='<h2 class="sec-t">Where AI fits your work</h2><div class="ai2"><div class="box"><h4>One task I use AI for</h4>'+cell(D.task)+'</div><div class="box"><h4>One thing I will not hand over</h4>'+cell(D.keep)+'</div></div>';
+  h+='<h2 class="sec-t">Where you could go</h2><div class="tbl"><table><thead><tr><th></th><th>Role or path</th><th>Which of my results matter there</th><th>One thing to learn or show</th></tr></thead><tbody>'+D.paths.map(function(p,i){return '<tr><td class="n">'+(i+1)+'</td><td>'+cell(p.role)+(i===2?'<br><small class="em">close to now</small>':'')+'</td><td>'+cell(p.matter)+'</td><td>'+cell(p.learn)+'</td></tr>'}).join('')+'</tbody></table></div>';
+  h+='<h2 class="sec-t">Your next 30 days</h2><div class="wk">'+D.wk.map(function(w,i){return '<div class="box"><h4>Week '+(i+1)+'</h4>'+cell(w)+'</div>'}).join('')+'</div>';
+  h+='<h2 class="sec-t">What the numbers say</h2><p class="sec-s">Why putting your value on paper matters now. These describe groups, not you.</p><div class="nums">'+
+   '<div><b>121,401</b><span>US job cuts through October 2026 where employers named AI as a reason. All of 2025 was 54,836. These are reasons given, not proof.</span></div>'+
+   '<div><b>1 in 4</b><span>workers are in jobs where AI can do some of the tasks. Most of those jobs will change, not disappear (ILO).</span></div>'+
+   '<div><b>19%</b><span>fewer jobs than expected for workers ages 22 to 25 in the most exposed fields. No broad job loss was found (Stanford).</span></div>'+
+   '<div><b>58%</b><span>of hiring managers use AI to sort resumes. Nearly half see an all-AI application as a warning sign.</span></div></div>'+
+   '<p class="srcs"><b>What this means for you:</b> employers also say people skills come first. Communication and clear thinking ranked above AI skills, and 85% judge career changers on skills, not only past titles. The best move is to know your value and say it clearly.<br><br>Sources: Challenger, Gray and Christmas, job cuts report, November 2026. ILO and NASK, Generative AI and Jobs: A Refined Global Index of Occupational Exposure, May 2025. Brynjolfsson, Chandar and Chen, Canaries in the Coal Mine? Stanford Digital Economy Lab, revised August 2026. Resume Genius, 2026 Hiring Insights Report; CPA Practice Advisor, August 2026; Novoresume Hiring Landscape survey, 2026. World Economic Forum, Future of Jobs Report 2025; US Bureau of Labor Statistics, Employment Projections 2024 to 2034.</p>';
+  $('final').innerHTML=h;
+  var cv=$('copyv');if(cv)cv.addEventListener('click',function(){
+   var t=$('vq').innerText;var done=function(){cv.textContent='Copied'};
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);else done();
+  });
+ }
+
+ $('gform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,err=$('gerr'),btn=$('gbtn');err.textContent='';
+  var d={name:f.name.value.trim(),email:f.email.value.trim(),consent:f.consent.checked,'bot-field':f['bot-field'].value};
+  if(!d.name){err.textContent='Please add your name.';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)){err.textContent='Please enter a valid email.';return}
+  if(!d.consent){err.textContent='Please tick the box so we can show and send your Blueprint.';return}
+  btn.disabled=true;btn.textContent='Preparing your Blueprint...';
+  function reveal(w){info={name:d.name,email:d.email};renderFinal();$('savewarn').classList.toggle('hidden',!w);go('res')}
+  fetch('/.netlify/functions/blueprint-live',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+   .then(function(r){return r.json().then(function(j){return {ok:r.ok,s:r.status,j:j}})})
+   .then(function(x){
+     if(x.ok&&x.j.ok)reveal(false);
+     else if(x.s>=400&&x.s<500){err.textContent=(x.j&&x.j.error)||'Please check your details.';btn.disabled=false;btn.textContent='Show my Blueprint'}
+     else reveal(true);
+   }).catch(function(){reveal(true)});
+ });
+ $('print').addEventListener('click',function(){window.print()});
+ $('edit').addEventListener('click',function(){step=0;go('build');render()});
+})();
+</script>
+</body>
+</html>
