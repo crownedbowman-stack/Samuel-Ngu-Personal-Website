@@ -143,6 +143,12 @@ input:focus{outline:3px solid rgba(217,183,122,.55);border-color:var(--gold2)}
 .move{background:var(--soft);border-left:4px solid var(--gold2);padding:14px 18px;font-size:17px;margin-top:4px}
 .move b{color:var(--dark)}
 .tienote{font-size:15.5px;color:#6B5B70;margin-top:14px}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 6px}
+.next .nc{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+.next .nc h3{font-size:28px}
+.next .nc p{font-size:16px}
+.next .nc .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:700px){.next{grid-template-columns:1fr}}
 .cta{background:var(--dark);color:#FBF8FB;margin:34px 0;padding:34px 40px;display:grid;grid-template-columns:1.3fr auto;gap:30px;align-items:center;border-top:3px solid var(--gold)}
 .cta h3{font-size:36px;color:#FBF8FB;margin-bottom:8px}
 .cta p{font-size:17px;color:#E9DFE9;max-width:560px}
@@ -204,7 +210,7 @@ footer .brand{font-size:13px}
 
 <header class="top">
  <div class="wrap">
-  <div class="bar"><span class="brand">ALIGN360</span><a class="back" href="/webinar">The Dec 15 working session</a></div>
+  <div class="bar"><span class="brand">ALIGN360</span><a class="back" href="/webinar">Free webinar: Dec 15</a></div>
 
   <!-- INTRO -->
   <section class="intro" id="intro">
@@ -293,6 +299,21 @@ footer .brand{font-size:13px}
     </div>
    </div>
 
+   <div class="next noprint">
+    <div class="nc">
+     <div class="k">Talk it through</div>
+     <h3>Discuss your results with Samuel</h3>
+     <p>Book a free 30-minute conversation about your highest-scoring area. Bring one real example and leave with a clear first move.</p>
+     <a class="btn" href="https://calendly.com/samuel-align360/30min" target="_blank" rel="noopener">Book a time with Samuel</a>
+    </div>
+    <div class="nc">
+     <div class="k">Free webinar</div>
+     <h3>Five Hidden Risks That Stall Growth</h3>
+     <p><b>Tuesday, December 15 at 12:00 pm Arizona time</b> (11 am PT, 2 pm ET). A free 75-minute working session, online. Bring this scorecard and work your results live.</p>
+     <a class="btn mag" href="/webinar">Save my free spot</a>
+    </div>
+   </div>
+
    <h2 class="sec-t">Where the pressure is</h2>
    <p class="sec-s">Each area scores 0 to 3. A higher score means the risk is showing up more strongly in the last 90 days.</p>
    <div class="chartwrap"><div class="radar" id="radar"></div><div class="chart" id="chart"></div></div>
@@ -304,6 +325,7 @@ footer .brand{font-size:13px}
     <div>
      <h3>Want a second set of eyes on where to start?</h3>
      <p>Book a 30-minute strategy conversation with Samuel about your highest-scoring area and whether Align360 is the right way to address it. Bring one real example.</p>
+     <p class="steps">Prefer to learn with others first? Join the free webinar, Five Hidden Risks That Stall Growth, on Tuesday, December 15 at 12:00 pm Arizona time. <a href="/webinar" style="color:#D9B77A">Save your free spot</a>.</p>
      <p class="steps">The path is simple, and you can stop at any point: a 30-minute call, then a paid discovery if there is a fit, then a 90-day pilot with a decision at day 90.</p>
     </div>
     <a class="btn" href="https://calendly.com/samuel-align360/30min" target="_blank" rel="noopener">Book a strategy conversation</a>
@@ -320,6 +342,17 @@ footer .brand{font-size:13px}
 
    <h2 class="sec-t">Reading your total</h2>
    <p class="sec-s"><b>0 to 4, mostly steady:</b> a sound base, so protect it as you grow. <b>5 to 9, pressure building:</b> several strains at once, so fix the highest first. <b>10 to 15, fragile:</b> the organization leans on a few people and habits, so make this a priority. A high score is a starting point, not a verdict.</p>
+
+   <div class="cta noprint">
+    <div>
+     <h3>Ready to act on your results?</h3>
+     <p>Book a free 30-minute conversation with Samuel, or join the free webinar, Five Hidden Risks That Stall Growth, on Tuesday, December 15 at 12:00 pm Arizona time.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+     <a class="btn" href="https://calendly.com/samuel-align360/30min" target="_blank" rel="noopener">Book a time with Samuel</a>
+     <a class="btn ghost" href="/webinar" style="color:#FBF8FB;border-color:#D9B77A">Save my free webinar spot</a>
+    </div>
+   </div>
 
    <div class="acts noprint">
     <button class="btn mag" id="print">Save my results as a PDF</button>
