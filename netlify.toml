@@ -3,3 +3,16 @@
 
 [functions]
   directory = "netlify/functions"
+
+# The live scorecard replaces the old PDF signup page. Old links keep working.
+[[redirects]]
+  from = "/scorecard"
+  to = "/risk-scorecard"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/scorecard.html"
+  to = "/risk-scorecard"
+  status = 302
+  force = true
