@@ -5,7 +5,7 @@ const BASE_ID = process.env.AIRTABLE_BASE_ID || 'appkwsucg7QjS96nG';
 const TABLE = process.env.AIRTABLE_TABLE || 'tblUB0d6IFvTSlrPF'; // Enterprise Leads
 const SOURCE = 'Enterprise webinar page';
 const HEALTH_TABLE = process.env.AIRTABLE_HEALTH_TABLE || 'tblyr06qB7HWba3TX'; // Practitioner Leads
-const BLUEPRINT_PATH = process.env.BLUEPRINT_PATH || '/downloads/Align360-Career-Advantage-Blueprint-k7w3qx.pdf';
+const BLUEPRINT_PATH = '/career-blueprint?from=signup'; // the live Blueprint replaces the PDF
 const INDIVIDUAL_TABLE = process.env.AIRTABLE_INDIVIDUAL_TABLE || 'Individual Leads'; // Align Individual save-the-date list
 
 const json = (statusCode, body) => ({
