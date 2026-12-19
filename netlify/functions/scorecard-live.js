@@ -41,11 +41,14 @@ exports.handler = async (event) => {
   // Bots fill the hidden field. Pretend it worked, but give them nothing.
   if (text(d['bot-field'])) return json(200, { ok: true });
 
-  const name = text(d.name);
+  // New form sends firstName and lastName. An older cached page may still send a single name.
+  const first = text(d.firstName, 80);
+  const last = text(d.lastName, 80);
+  const name = first || last ? `${first} ${last}`.trim() : text(d.name);
   const email = text(d.email).toLowerCase();
   const company = text(d.company);
 
-  if (!name || !company) return json(400, { error: 'Please add your name and company.' });
+  if (!name || !company || ((first || last) && !(first && last))) return json(400, { error: 'Please add your first name, last name and company.' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(400, { error: 'Please enter a valid email.' });
   if (d.consent !== 'yes' && d.consent !== true) return json(400, { error: 'Please tick the box so we can show and send your results.' });
 
