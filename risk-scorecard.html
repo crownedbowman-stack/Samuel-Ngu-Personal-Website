@@ -270,7 +270,8 @@ footer .brand{font-size:13px}
      </ul>
     </div>
     <form id="gform" novalidate>
-     <label class="f">Your name<input type="text" name="name" autocomplete="name"></label>
+     <label class="f">First name<input type="text" name="firstName" autocomplete="given-name"></label>
+     <label class="f">Last name<input type="text" name="lastName" autocomplete="family-name"></label>
      <label class="f">Work email<input type="email" name="email" autocomplete="email"></label>
      <label class="f">Company<input type="text" name="company" autocomplete="organization"></label>
      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></div>
@@ -489,13 +490,13 @@ footer .brand{font-size:13px}
  $('gform').addEventListener('submit',function(e){
   e.preventDefault();
   var f=e.target, err=$('gerr'), btn=$('gbtn'); err.textContent='';
-  var d={name:f.name.value.trim(),email:f.email.value.trim(),company:f.company.value.trim(),consent:f.consent.checked,'bot-field':f['bot-field'].value};
-  if(!d.name||!d.company){err.textContent='Please add your name and company.';return}
+  var d={firstName:f.firstName.value.trim(),lastName:f.lastName.value.trim(),email:f.email.value.trim(),company:f.company.value.trim(),consent:f.consent.checked,'bot-field':f['bot-field'].value};
+  if(!d.firstName||!d.lastName||!d.company){err.textContent='Please add your first name, last name and company.';return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)){err.textContent='Please enter a valid email.';return}
   if(!d.consent){err.textContent='Please tick the box so we can show and send your results.';return}
   d.scores=scores(); d.answers=[].concat.apply([],A).map(function(v){return v===1?1:0});
   btn.disabled=true; btn.textContent='Preparing your results...';
-  function reveal(warn){info={name:d.name,company:d.company,email:d.email};renderResults();$('savewarn').classList.toggle('hidden',!warn);go('res')}
+  function reveal(warn){info={name:d.firstName+' '+d.lastName,company:d.company,email:d.email};renderResults();$('savewarn').classList.toggle('hidden',!warn);go('res')}
   fetch('/.netlify/functions/scorecard-live',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,s:r.status,j:j}})})
    .then(function(x){
@@ -516,5 +517,3 @@ footer .brand{font-size:13px}
 </script>
 </body>
 </html>
-
-successfully downloaded text file (SHA: 47d1d9ab8d43a30bb435d761467bd9a645ce8bef)
