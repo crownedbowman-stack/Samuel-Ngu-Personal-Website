@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Value Realization Check</title>
+<meta name="claude:search" content="A free self-assessment for business leaders. The person picks their kind of business, answers ten questions and a few estimates about AI spending and timing, enters name, work email and company, then sees a results page in the style of a LinkedIn infographic: strategy problem or execution problem, the plan versus where it stands, six causes scored, a three-step fix order and an estimated labor time figure. Cream, plum and gold palette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: one column, one decision per screen. Results read like the LinkedIn posts: big headline, split diagnostic, green vs red contrast, math box, dark bottom line. */
+:root{
+  --plum:#4A2238; --plum-2:#6A3A52; --gold:#B07E2C; --gold-soft:#F2E2C2;
+  --cream:#F8F3EC; --paper:#FFFFFF; --ink:#2B1A24; --gray:#6B5A63; --line:#E3D8CC;
+  --bad:#B5412A; --bad-soft:#F6DDD3; --mid:#D9A03A; --mid-soft:#FBEBC8; --good:#2E7D5B; --good-soft:#D9EDE2;
+  --display:'Fraunces',Georgia,serif; --body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5}
+h1,h2,h3{font-family:var(--display);color:var(--plum);text-wrap:balance;margin:0}
+p{margin:0}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 56px}
+.brand{font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--gold);text-transform:uppercase;padding:8px 0 20px}
+.btn{display:inline-block;border:0;border-radius:10px;background:var(--plum);color:#fff;font-weight:700;padding:14px 22px;cursor:pointer;text-decoration:none;font-size:17px}
+.btn:hover{background:var(--plum-2)}
+.btn.alt{background:transparent;color:var(--plum);border:2px solid var(--plum)}
+.btn.alt:hover{background:var(--gold-soft)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;color:var(--plum);text-decoration:underline;cursor:pointer;padding:6px 0;font-size:16px}
+.note{color:var(--gray);font-size:15px}
+
+/* Desktop only: wider page, two-up layout. Mobile is untouched. */
+@media (min-width:960px){
+  body.res .wrap{max-width:1080px}
+  body.res{font-size:19px}
+  #result:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  #result>*{grid-column:1/-1;margin:0!important}
+  #result>.hero,#result>#splitcard,#result>#sharecard,#result>#deepcard{grid-column:span 1}
+  #result .hero{display:flex;flex-direction:column;justify-content:center;padding:34px}
+  #result #r-h{font-size:60px}
+  #result .hero p{font-size:21px}
+  #result>.card{padding:26px}
+  #result h2{font-size:26px}
+  #result .pn{padding:22px 26px}
+  #result .pn .b{font-size:46px}
+  #result .pn .l{font-size:13px}
+  #result .prow .tr{height:20px}
+  #result .prow .lab{font-size:17px}
+  #result .gap{font-size:21px}
+  #result .ct{font-size:40px}
+  #result .grid2{grid-template-columns:1.2fr 1fr;gap:34px}
+  #result .steps{grid-template-columns:repeat(3,1fr);gap:18px}
+  #result .stp{grid-template-columns:1fr;gap:10px;align-content:start}
+  #result .big{font-size:84px}
+  #result .math{gap:34px}
+  #result .mt{font-size:18px}
+  #result .bottom{padding:30px 34px}
+  #result .bottom b{font-size:32px}
+  #result>p.note{margin-top:-8px!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand">Align360</div>
+
+<section id="intro" aria-labelledby="t-intro">
+<style>
+#intro h1{font-size:clamp(34px,7vw,52px);line-height:1.08;font-weight:700}
+#intro .sub{font-size:21px;color:var(--gray);margin:14px 0 28px;max-width:34em}
+.picks{display:grid;gap:10px;margin:0;padding:0;border:0}
+.pick{position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.pick label{display:block;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.pick .n{font-weight:700;color:var(--plum);display:block}
+.pick .d{color:var(--gray);font-size:16px}
+.pick input:checked + label{border-color:var(--plum);background:var(--gold-soft)}
+.pick input:focus-visible + label{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<h1 id="t-intro">AI Value Realization Check</h1>
+<p class="sub">Is your AI spending turning into business results? Answer 10 questions and see where it's stuck.</p>
+<fieldset class="picks" aria-labelledby="pick-h">
+  <legend id="pick-h" style="font-weight:700;margin-bottom:10px;padding:0">First, which fits you best?</legend>
+  <div class="pick"><input type="radio" name="ind" id="ind-pe" value="pe"><label for="ind-pe"><span class="n">PE-backed or portfolio company</span><span class="d">Owned by a private equity firm, or you work with one.</span></label></div>
+  <div class="pick"><input type="radio" name="ind" id="ind-legacy" value="legacy"><label for="ind-legacy"><span class="n">Owner-led business</span><span class="d">Inspection, maintenance, calibration, environmental and similar field and technical services.</span></label></div>
+  <div class="pick"><input type="radio" name="ind" id="ind-other" value="other"><label for="ind-other"><span class="n">Something else</span><span class="d">Any other business.</span></label></div>
+</fieldset>
+<div style="margin-top:24px"><button class="btn" id="start" disabled>Start the check</button></div>
+<p class="note" style="margin-top:14px">About five minutes. Before your results, we'll ask for your name, work email and company.</p>
+</section>
+
+<section id="quiz" hidden aria-live="polite">
+<style>
+.prog{display:flex;align-items:center;justify-content:space-between;color:var(--gray);font-size:15px;margin-bottom:8px}
+.track{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:28px}
+.track i{display:block;height:100%;background:var(--gold);width:0;transition:width .25s}
+#qtext{font-size:clamp(24px,5vw,32px);line-height:1.2;margin-bottom:24px}
+.opts{display:grid;gap:10px}
+.opt{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:16px;text-align:left;cursor:pointer;color:var(--ink);font-weight:600}
+.opt small{display:block;font-weight:400;color:var(--gray);font-size:15px}
+.opt:hover,.opt.sel{border-color:var(--plum);background:var(--gold-soft)}
+.back{margin-top:18px}
+</style>
+<div class="prog"><span id="qnum">Question 1 of 10</span><span id="qarea"></span></div>
+<div class="track" aria-hidden="true"><i id="bar"></i></div>
+<h2 id="qtext"></h2>
+<div class="opts" role="group" aria-labelledby="qtext">
+  <button class="opt" data-v="2">Yes<small>This is in place.</small></button>
+  <button class="opt" data-v="1">Partly<small>Some of it, or only in some places.</small></button>
+  <button class="opt" data-v="0">Not yet<small>We haven't done this, or I don't know.</small></button>
+</div>
+<button class="link back" id="back">Back</button>
+</section>
+
+<section id="money" hidden aria-labelledby="m-h">
+<style>
+.mh{font-size:clamp(26px,5vw,34px);line-height:1.15;margin-bottom:8px}
+.mq{margin:22px 0 0}
+.mq h3{font-family:var(--body);font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--paper);border:2px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;color:var(--ink);font-size:16px;font-weight:600}
+.chip:hover{border-color:var(--plum)}
+.chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.eb{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-size:14px}
+.navrow{margin-top:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+</style>
+<p class="eb">A few estimates · 1 of 2</p>
+<h2 class="mh" id="m-h">The money and the timing</h2>
+<p class="note">Rough is fine. Pick the closest range.</p>
+<div id="mq1"></div>
+<div class="navrow"><button class="btn" id="mnext" disabled>Continue</button><button class="link" id="mback">Back</button></div>
+</section>
+
+<section id="money2" hidden aria-labelledby="m2-h">
+<p class="eb">A few estimates · 2 of 2</p>
+<h2 class="mh" id="m2-h">Where the time goes</h2>
+<p class="note">Rough is fine. Pick the closest range.</p>
+<div id="mq2"></div>
+<div class="navrow"><button class="btn" id="m2next" disabled>Continue</button><button class="link" id="m2back">Back</button></div>
+</section>
+
+<section id="gate" hidden aria-labelledby="g-h">
+<style>
+.gf{display:grid;gap:14px;margin:22px 0 6px;grid-template-columns:1fr 1fr}
+.gf .full{grid-column:1/-1}
+.gf label{display:block;font-weight:600;margin-bottom:4px}
+.gf input{width:100%;border:2px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink)}
+.gf input:focus{border-color:var(--plum);outline:0}
+.gf .err{color:var(--bad);font-size:14px;min-height:18px;margin-top:2px}
+@media (max-width:520px){.gf{grid-template-columns:1fr}}
+.testbar{background:var(--mid-soft);border-radius:10px;padding:10px 14px;font-size:15px;margin-top:16px}
+</style>
+<h2 class="mh" id="g-h">Your results are ready.</h2>
+<p class="note">Enter your details to see them now.</p>
+<form id="gform" class="gf" novalidate>
+  <div><label for="fn">First name</label><input id="fn" autocomplete="given-name"><div class="err" id="e-fn"></div></div>
+  <div><label for="ln">Last name</label><input id="ln" autocomplete="family-name"><div class="err" id="e-ln"></div></div>
+  <div class="full"><label for="em">Work email</label><input id="em" type="email" autocomplete="email"><div class="err" id="e-em"></div></div>
+  <div class="full"><label for="co">Company</label><input id="co" autocomplete="organization"><div class="err" id="e-co"></div></div>
+  <div class="full" style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty<input id="bf" tabindex="-1" autocomplete="off"></label></div>
+  <div class="full"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input id="cn" type="checkbox" style="width:auto;margin-top:5px"><span>Show me my results. I agree to receive occasional updates from Align360, such as webinar invitations and articles. I can unsubscribe at any time.</span></label><div class="err" id="e-cn"></div></div>
+  <div class="full"><div class="err" id="e-form"></div><button class="btn" type="submit" id="gbtn">See my results</button></div>
+</form>
+<p class="note">We save your answers with your contact details so Samuel can follow up with you. They are not sold.</p>
+<div class="testbar" id="testbar" hidden>Test build. Lead capture only works on samuelngu.com, so nothing is saved here.</div>
+<button class="link" id="gback" style="margin-top:10px">Back</button>
+</section>
+
+<section id="result" hidden aria-labelledby="r-h">
+<style>
+#result h2{font-size:22px;margin:0 0 12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.tag{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.tag span:last-child{color:var(--gray)}
+.hero{background:var(--plum);border-color:var(--plum);color:#fff}
+.hero .eyebrow{color:var(--gold-soft);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+#result #r-h{font-size:clamp(34px,8vw,54px);line-height:1.04;color:#fff;margin:6px 0 10px}
+#result #r-h em{color:var(--gold-soft);font-style:normal}
+.hero p{font-size:19px}
+/* split diagnostic */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.split{grid-template-columns:1fr}}
+.side{border:2px solid var(--line);border-radius:12px;padding:14px;background:var(--paper);color:var(--gray)}
+.side h3{font-size:19px;color:var(--gray);margin-bottom:6px}
+.side .h{font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:10px 0 4px}
+.side ul{margin:0;padding-left:18px;font-size:16px}
+.side.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.side.on h3{color:#fff}
+.side.on .h{color:var(--gold-soft)}
+.side.half{border-color:var(--mid);background:var(--mid-soft);color:var(--ink)}
+.side.half h3{color:var(--plum)}
+/* contrast */
+.ct{font-size:clamp(24px,5.4vw,34px);line-height:1.12;margin-bottom:14px;color:var(--ink)}
+.ct em{font-style:normal;color:var(--gold)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+.pn{border-radius:12px;padding:14px 16px;border:1px solid}
+.pn .l{font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.pn .b{font-family:var(--display);font-weight:700;font-size:clamp(26px,6vw,36px);line-height:1.1;margin:6px 0 4px}
+.pn .s{font-size:15px}
+.pn.plan{background:var(--good-soft);border-color:#BFDDCC;color:var(--good)}
+.pn.now.ok{background:var(--good-soft);border-color:#BFDDCC;color:var(--good)}
+.pn.now.partly{background:var(--mid-soft);border-color:#EBCF93;color:#7A5410}
+.pn.now.stuck{background:var(--bad-soft);border-color:#EBC0B2;color:var(--bad)}
+.prow{margin-top:14px}
+.prow .lab{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px;gap:8px}
+.prow .tr{height:14px;background:#EFE7DD;border-radius:99px;overflow:hidden}
+.prow .tr i{display:block;height:100%;border-radius:99px}
+.gap{margin-top:12px;font-weight:700}
+/* causes */
+.grid2{display:grid;gap:16px;grid-template-columns:1.1fr 1fr;align-items:center}
+@media (max-width:620px){.grid2{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--gray);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.dot.stuck{background:var(--bad)} .dot.partly{background:var(--mid)} .dot.ok{background:var(--good)}
+.rows{display:grid;gap:12px}
+.row2 .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.row2 .nm{font-weight:700;color:var(--plum)}
+.row2 .q{color:var(--gray);font-size:14px}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.pill.stuck{background:var(--bad-soft);color:var(--bad)} .pill.partly{background:var(--mid-soft);color:#7A5410} .pill.ok{background:var(--good-soft);color:var(--good)}
+.meter{height:10px;background:#EFE7DD;border-radius:99px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;border-radius:99px}
+.meter i.stuck{background:var(--bad)} .meter i.partly{background:var(--mid)} .meter i.ok{background:var(--good)}
+/* steps */
+.steps{display:grid;gap:12px}
+.stp{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.num{width:40px;height:40px;border-radius:50%;background:var(--plum);color:#fff;font-family:var(--display);font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.stp .t{font-weight:700;color:var(--plum);font-size:19px}
+.stp .w{color:var(--gray);font-size:15px;margin-top:2px}
+.stp .do{background:var(--cream);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:16px}
+/* math */
+.math{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:center}
+@media (max-width:620px){.math{grid-template-columns:1fr}}
+.big{font-family:var(--display);font-weight:700;font-size:clamp(40px,10vw,60px);color:var(--gold);line-height:1}
+.mt{width:100%;border-collapse:collapse;font-size:16px;background:var(--cream);border-radius:10px;overflow:hidden}
+.mt td{padding:8px 12px;border-bottom:1px solid var(--line)}
+.mt td:first-child{font-weight:700;text-align:right;white-space:nowrap;width:42%}
+.mt tr:last-child td{border-bottom:0;font-weight:700}
+.rate{display:inline-flex;align-items:center;gap:2px}
+.rate input{width:52px;border:2px solid var(--line);border-radius:6px;padding:1px 6px;font-size:16px;background:#fff}
+/* bottom line */
+.bottom{background:var(--plum);color:#fff;border-radius:14px;padding:20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.bottom b{display:block;font-family:var(--display);font-size:clamp(20px,4.6vw,26px);line-height:1.2;color:var(--gold-soft)}
+.bottom span{font-size:16px;color:#fff;opacity:.9}
+.bottom .btn{background:var(--gold);color:#1d0f17}
+.bottom .btn:hover{background:#c58f35}
+.share textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:10px;padding:10px;resize:vertical;color:var(--ink);background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.fine{color:var(--gray);font-size:14px;margin-top:22px}
+</style>
+<div class="tag"><span>Align360 · Your result</span><span>People + processes + results</span></div>
+
+<div class="card hero">
+  <div class="eyebrow" id="r-ind"></div>
+  <h2 id="r-h"></h2>
+  <p id="r-lead"></p>
+</div>
+
+<div class="card" id="splitcard">
+  <h2>Strategy problem or execution problem?</h2>
+  <div class="split" id="split"></div>
+</div>
+
+<div class="card" id="contrast">
+  <div class="ct" id="ct"></div>
+  <div class="pair" id="pair"></div>
+  <div id="prows"></div>
+  <p class="gap" id="gapline"></p>
+  <p class="note" style="margin-top:6px">Rough estimates from your own answers, using the middle of each range.</p>
+</div>
+
+<div class="card">
+  <h2>Six causes, scored</h2>
+  <div class="grid2">
+    <div><svg id="radar" viewBox="0 0 340 300" role="img" aria-label="Radar chart of six causes" style="width:100%;height:auto;display:block"></svg>
+      <div class="legend"><span><i class="dot stuck"></i>Stuck</span><span><i class="dot partly"></i>Partly in place</span><span><i class="dot ok"></i>In place</span></div></div>
+    <div class="rows" id="rows"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 id="steps-h">Fix in this order</h2>
+  <div class="steps" id="steps"></div>
+</div>
+
+<div class="card" id="labor">
+  <h2>How we get to the labor time number</h2>
+  <div class="math">
+    <div><div class="big" id="lbig"></div><p class="note" style="margin-top:6px">estimated labor time affected each year</p></div>
+    <table class="mt" id="lt"></table>
+  </div>
+  <p class="note" style="margin-top:12px">Rough estimate. Time lost is not the same as cash you can save.</p>
+</div>
+
+<div class="bottom">
+  <div><b>Investigate the cause before you fund the fix.</b><span>Most organizations treat one cause. Effective leaders investigate all six.</span></div>
+  <a class="btn" href="mailto:samuel@align360.io?subject=AI%20Value%20Realization%20Check%20walkthrough">Book a walkthrough</a>
+</div>
+<p class="note" style="margin:-4px 0 16px">or write to samuel@align360.io</p>
+
+<div class="card share" id="sharecard">
+  <h2>Send it to someone who should take it</h2>
+  <p class="note" style="margin-bottom:8px">This shares the link to the check. It doesn't share your answers.</p>
+  <label for="msg" style="position:absolute;left:-9999px">Message to share</label>
+  <textarea id="msg"></textarea>
+  <div class="row"><button class="btn alt" id="copy">Copy message</button><span class="note" id="copied" role="status"></span></div>
+</div>
+
+<div class="card" id="deepcard">
+  <h2>Go deeper on the people side</h2>
+  <p style="margin-bottom:12px">The free risk scorecard looks at capacity, ownership and knowledge in more detail.</p>
+  <div class="row"><a class="btn alt" href="https://samuelngu.com/scorecard">Take the risk scorecard</a></div>
+</div>
+
+<button class="link" id="again">Start over</button>
+<p class="fine">This is a self-assessment based on your answers. Figures are estimates built from what you entered. It isn't a prediction or a promise of results.</p>
+</section>
+</div>
+
+<script>
+(function(){
+  /* Saves the lead to Airtable through the Netlify function. Same pattern as the risk scorecard. */
+  var LEAD_ENDPOINT='/.netlify/functions/value-check-live';
+
+  var NAMES={pe:'PE-backed or portfolio company',legacy:'Owner-led business',other:'Something else'};
+  var ORDER=['Priorities','Decisions','Capacity','Process','Skills','Dependency'];
+  var CORE=[
+    {a:'Priorities',q:'If you asked five of your leaders for the top three AI priorities, would they give the same answers?'},
+    {a:'Priorities',q:'Can you name the two or three business results you want AI to improve, in numbers?'},
+    {a:'Decisions',q:'When someone has a good idea for using AI, can they get a yes or no within a week or two?'},
+    {a:'Capacity',q:'If AI frees up hours, does someone decide where those hours go?'},
+    {a:'Skills',q:'Do the people who would use AI know how to use it for their own work?'},
+    {a:'Process',q:'Have you looked at how work really moves, step by step, before adding AI to it?'},
+    {a:'Dependency',q:'Could your most important processes keep running if their one expert were out for a month?'}
+  ];
+  var EXTRA={
+    pe:[
+      {a:'Priorities',q:'Do you and the owner agree on how AI should make the business worth more before a sale?'},
+      {a:'Decisions',q:'Is AI spending approved for a specific business goal, instead of coming out of a general technology budget?'},
+      {a:'Dependency',q:'If a key operator left before a sale, would a buyer still find the business running the same way?'}
+    ],
+    legacy:[
+      {a:'Dependency',q:'Is the know-how of your most experienced technicians written down or taught to others?'},
+      {a:'Process',q:'Can scheduling, dispatch and reporting run without relying on one or two people?'},
+      {a:'Skills',q:'Do your field and office teams get time and help to learn new tools?'}
+    ],
+    other:[
+      {a:'Priorities',q:'Can you say in one sentence what AI should do for your business this year?'},
+      {a:'Capacity',q:'Do your best people have room in their week to try something new?'},
+      {a:'Dependency',q:'Is the know-how in your key roles written down, or shared by more than one person?'}
+    ]
+  };
+  var INFO={
+    Priorities:{q:'Are leaders pulling in different directions?',
+      step:'Ask five leaders, separately, for the top three AI priorities. Compare the answers and agree on one shared list.',
+      s:{stuck:'Leaders likely have different priorities, and results aren\u2019t tied to numbers.',partly:'Some priorities are shared and measured, and others aren\u2019t.',ok:'Leaders agree on the priorities and the numbers AI should move.'}},
+    Decisions:{q:'Where are approvals stuck?',
+      step:'Set a one-week limit for a yes or no on any AI idea, and name who makes the call.',
+      s:{stuck:'AI ideas wait too long for a decision, or aren\u2019t tied to a goal.',partly:'Some decisions are quick, and others stall.',ok:'AI decisions are quick and tied to a goal.'}},
+    Capacity:{q:'Do they have enough time?',
+      step:'For your next AI effort, decide ahead of time what the freed hours will be used for.',
+      s:{stuck:'Freed hours have no decided use, and your best people have little room to change how they work.',partly:'Some freed time is used well, but it isn\u2019t planned.',ok:'Time that AI frees up has a decided use.'}},
+    Process:{q:'Is the workflow slowing them down?',
+      step:'Map one workflow step by step, with the real time each step takes, before adding AI to it.',
+      s:{stuck:'The real workflow hasn\u2019t been mapped, so AI is added to steps no one has looked at.',partly:'Some workflows are mapped, and others still depend on workarounds.',ok:'You know how work really moves, so AI goes where it helps.'}},
+    Skills:{q:'Can they do the work?',
+      step:'Ask the five people closest to the work what AI could help with, and what they would need to learn first.',
+      s:{stuck:'The people who would use AI haven\u2019t been asked, or given time to learn it.',partly:'Some people have the skills and support, and others don\u2019t yet.',ok:'The people who use AI have the skills and the time to learn.'}},
+    Dependency:{q:'Is everything waiting on one person?',
+      step:'Pick one critical process. Have its expert explain it out loud while someone writes it down.',
+      s:{stuck:'Key know-how and decisions sit with one or two people.',partly:'Some know-how is shared, and some still sits with one person.',ok:'Key know-how is shared, so the business doesn\u2019t depend on one person.'}}
+  };
+  var DIAG={
+    strategy:{t:'Strategy problem',see:['Leaders don\u2019t agree on priorities','Constant rework and shifting direction'],fix:['Revisit priorities and trade-offs','Define what success means, in numbers']},
+    execution:{t:'Execution problem',see:['Everyone agrees on priorities','Plans exist, but progress stalls'],fix:['Clarify ownership and timelines','Remove blockers and broken handoffs']}
+  };
+  var RANGES=[{t:'Under $25K',v:12500},{t:'$25K to $100K',v:62500},{t:'$100K to $250K',v:175000},{t:'$250K to $1M',v:625000},{t:'Over $1M',v:1500000},{t:'Not sure',v:null}];
+  var SEEN=[{t:'Nothing yet',v:0}].concat(RANGES);
+  var START=[{t:'Under 3 months ago',v:2},{t:'3 to 6 months ago',v:4.5},{t:'6 to 12 months ago',v:9},{t:'Over a year ago',v:15},{t:'Not sure',v:null}];
+  var PAYBACK=[{t:'Within 6 months',v:4},{t:'6 to 12 months',v:9},{t:'1 to 2 years',v:18},{t:'Not sure',v:null}];
+  var PPL=[{t:'1 to 5',v:3},{t:'6 to 15',v:10},{t:'16 to 40',v:28},{t:'More than 40',v:50},{t:'Not sure',v:null}];
+  var HRS=[{t:'About 1',v:1},{t:'2 to 3',v:2.5},{t:'4 to 6',v:5},{t:'7 or more',v:8},{t:'Not sure',v:null}];
+  var MQ=[
+    {k:'put',s:1,h:'About how much has your business put into AI so far, or plans to this year?',o:RANGES},
+    {k:'exp',s:1,h:'About how much did you expect it to return in the first year?',o:RANGES},
+    {k:'seen',s:1,h:'About how much can you point to so far?',o:SEEN},
+    {k:'start',s:1,h:'When did your biggest AI effort start?',o:START},
+    {k:'payback',s:1,h:'When did you expect it to pay back?',o:PAYBACK},
+    {k:'ppl',s:2,h:'How many people lose time waiting on, redoing or chasing work because of an AI effort or a handoff between teams?',o:PPL},
+    {k:'hrs',s:2,h:'About how many hours a week does each of them lose to that?',o:HRS}
+  ];
+  var LABEL={stuck:'Stuck',partly:'Partly in place',ok:'In place'};
+  var COLOR={stuck:'#B5412A',partly:'#D9A03A',ok:'#2E7D5B'};
+
+  var $=function(i){return document.getElementById(i)};
+  var st={industry:null,answers:[],step:0,view:'intro',money:{},rate:75};
+  var lead={};
+  var LIVE=/(^|\.)samuelngu\.com$/.test(location.hostname);
+
+  function qs(){return CORE.concat(st.industry?EXTRA[st.industry]:[])}
+  var VIEWS=['intro','quiz','money','money2','gate','result'];
+  function show(v){st.view=v;document.body.classList.toggle('res',v==='result');VIEWS.forEach(function(id){$(id).hidden=(id!==v)});window.scrollTo(0,0);save()}
+  function save(){try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(function(){return JSON.parse(JSON.stringify(st))})}catch(e){}}
+
+  function renderQ(){
+    var q=qs(),i=st.step,item=q[i];
+    $('qnum').textContent='Question '+(i+1)+' of '+q.length;
+    $('qarea').textContent=item.a;
+    $('qtext').textContent=item.q;
+    $('bar').style.width=(i/q.length*100)+'%';
+    Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){
+      b.classList.toggle('sel',st.answers[i]!==undefined&&String(st.answers[i])===b.getAttribute('data-v'));
+    });
+    $('back').style.visibility=i===0?'hidden':'visible';
+  }
+
+  function renderMoney(screen){
+    var host=$(screen===1?'mq1':'mq2');host.innerHTML='';
+    var group=MQ.filter(function(m){return m.s===screen});
+    group.forEach(function(m){
+      var d=document.createElement('div');d.className='mq';
+      var h=document.createElement('h3');h.textContent=m.h;d.appendChild(h);
+      var c=document.createElement('div');c.className='chips';c.setAttribute('role','group');
+      m.o.forEach(function(o,idx){
+        var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o.t;
+        b.setAttribute('aria-pressed',st.money[m.k]===idx?'true':'false');
+        b.addEventListener('click',function(){st.money[m.k]=idx;renderMoney(screen);save()});
+        c.appendChild(b);
+      });
+      d.appendChild(c);host.appendChild(d);
+    });
+    $(screen===1?'mnext':'m2next').disabled=!group.every(function(m){return st.money[m.k]!==undefined});
+  }
+
+  function score(){
+    var q=qs(),tot={},max={};
+    q.forEach(function(it,i){tot[it.a]=(tot[it.a]||0)+(st.answers[i]||0);max[it.a]=(max[it.a]||0)+2});
+    return ORDER.map(function(a,k){var p=Math.round(tot[a]/max[a]*100);return{a:a,p:p,k:k,status:p>=75?'ok':(p>=40?'partly':'stuck')}});
+  }
+  function val(k){var m=MQ.filter(function(x){return x.k===k})[0];var i=st.money[k];return i===undefined?null:m.o[i]}
+  function known(o){return o&&o.v!==null}
+  function usd(n){return '$'+Math.round(n).toLocaleString('en-US')}
+  function rough(n){return n>=1000000?'$'+(n/1000000).toFixed(1)+' million':usd(Math.round(n/5000)*5000)}
+  function ph(o){return /^(Over|Under|Nothing|Within)/.test(o.t)?o.t.charAt(0).toLowerCase()+o.t.slice(1):o.t}
+  function pct5(x){return Math.max(0,Math.round(x*100/5)*5)}
+
+  function verdict(sc){
+    var allOk=sc.every(function(x){return x.status==='ok'}),a1=st.answers[0];
+    if(allOk)return{k:'none',w:'Neither one stands out.',l:'Priorities and delivery both look in place. The next step is checking that each result really moves.'};
+    if(a1===0)return{k:'strategy',w:'Your answers point to a <em>strategy</em> problem.',l:'Your leaders likely wouldn\u2019t give the same answers on priorities. That points to strategy first, then delivery.'};
+    if(a1===2)return{k:'execution',w:'Your answers point to an <em>execution</em> problem.',l:'Your leaders would agree on priorities, so the gap is more likely in how the work gets done.'};
+    return{k:'both',w:'Your answers point to <em>both</em>, partly.',l:'Your leaders partly agree on priorities, and delivery has gaps too. Start with priorities.'};
+  }
+
+  function radar(sc){
+    var cx=170,cy=150,R=92,n=ORDER.length,svg=$('radar'),h='';
+    function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+    [25,50,75,100].forEach(function(g){
+      var ps=ORDER.map(function(_,i){return pt(i,R*g/100).join(',')}).join(' ');
+      h+='<polygon points="'+ps+'" fill="none" stroke="#E3D8CC" stroke-width="1"/>';
+    });
+    ORDER.forEach(function(_,i){var p=pt(i,R);h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#E3D8CC"/>'});
+    var by={};sc.forEach(function(x){by[x.a]=x});
+    var poly=ORDER.map(function(a,i){return pt(i,R*Math.max(by[a].p,6)/100).join(',')}).join(' ');
+    h+='<polygon points="'+poly+'" fill="rgba(74,34,56,.16)" stroke="#4A2238" stroke-width="2.5" stroke-linejoin="round"/>';
+    ORDER.forEach(function(a,i){
+      var p=pt(i,R*Math.max(by[a].p,6)/100),l=pt(i,R+20),anc=l[0]<cx-8?'end':(l[0]>cx+8?'start':'middle');
+      h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="'+COLOR[by[a].status]+'" stroke="#fff" stroke-width="2"/>';
+      h+='<text x="'+l[0]+'" y="'+(l[1]+4)+'" text-anchor="'+anc+'" font-size="13" font-weight="700" fill="#4A2238" font-family="Source Sans 3,sans-serif">'+a+'</text>';
+    });
+    svg.innerHTML=h;
+  }
+
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+
+  function renderSplit(v){
+    var host=$('split');host.innerHTML='';
+    ['strategy','execution'].forEach(function(k){
+      var d=DIAG[k],s=el('div','side'+(v.k===k?' on':(v.k==='both'?' half':'')));
+      s.appendChild(el('h3',null,d.t));
+      s.appendChild(el('div','h',v.k===k||v.k==='both'?'What you\u2019d see':'What you\u2019d see'));
+      var u=el('ul');d.see.forEach(function(x){u.appendChild(el('li',null,x))});s.appendChild(u);
+      s.appendChild(el('div','h','Fix first'));
+      var u2=el('ul');d.fix.forEach(function(x){u2.appendChild(el('li',null,x))});s.appendChild(u2);
+      host.appendChild(s);
+    });
+  }
+
+  function renderContrast(){
+    var exp=val('exp'),seen=val('seen'),start=val('start'),pb=val('payback'),card=$('contrast');
+    var money=known(exp)&&known(seen)&&exp.v>0, time=known(start)&&known(pb);
+    card.hidden=!(money||time||known(exp)||known(seen));
+    var ratio=money?seen.v/exp.v:(time?Math.min(start.v/pb.v,1.5):1);
+    var tone=money?(ratio>=.75?'ok':(ratio>=.4?'partly':'stuck')):'partly';
+    if(known(exp)&&known(seen))$('ct').innerHTML='You expected <em></em> back. You\u2019ve seen <em></em>.';
+    else $('ct').textContent='The plan, and where it stands';
+    var ems=$('ct').querySelectorAll('em');if(ems.length){ems[0].textContent=ph(exp);ems[1].textContent=ph(seen)}
+    var pair=$('pair');pair.innerHTML='';
+    if(known(exp)){
+      var a=el('div','pn plan');a.appendChild(el('div','l','The plan'));a.appendChild(el('div','b',exp.t));
+      a.appendChild(el('div','s',known(pb)?'Payback expected: '+pb.t.toLowerCase():'Expected in the first year'));pair.appendChild(a);
+    }
+    if(known(seen)){
+      var b=el('div','pn now '+tone);b.appendChild(el('div','l','So far'));b.appendChild(el('div','b',seen.t));
+      b.appendChild(el('div','s',known(start)?'Started: '+start.t.toLowerCase():'Seen to date'));pair.appendChild(b);
+    }
+    var rows=$('prows');rows.innerHTML='';
+    function bar(lab,p,col,right){
+      var r=el('div','prow');var l=el('div','lab');l.appendChild(el('span',null,lab));l.appendChild(el('b',null,right));r.appendChild(l);
+      var t=el('div','tr');var i=el('i');i.style.width=Math.min(Math.max(p,2),100)+'%';i.style.background=col;t.appendChild(i);r.appendChild(t);rows.appendChild(r);
+    }
+    if(money)bar('Money seen against money expected',ratio*100,COLOR[tone],'about '+Math.min(pct5(ratio),100)+'%');
+    if(time){var tr=start.v/pb.v;bar('Time used against time expected',tr*100,tr>=1?COLOR.stuck:'#4A2238',tr>=1?'at or past the date':'about '+pct5(tr)+'%')}
+    var gl='';
+    if(money){var gap=exp.v-seen.v;gl=gap>0?'The gap between expected and seen is roughly '+rough(gap)+'.':'What you\u2019ve seen is on or ahead of what you expected.'}
+    $('gapline').textContent=gl;
+  }
+
+  function renderResult(){
+    var sc=score(),ranked=sc.slice().sort(function(x,y){return x.p-y.p||x.k-y.k}),v=verdict(sc);
+    $('r-ind').textContent='What your answers point to \u00B7 '+NAMES[st.industry];
+    $('r-h').innerHTML=v.w;$('r-lead').textContent=v.l;
+    renderSplit(v);renderContrast();radar(sc);
+    var host=$('rows');host.innerHTML='';
+    ranked.forEach(function(x){
+      var d=el('div','row2');
+      d.innerHTML='<div class="top"><span><span class="nm"></span><br><span class="q"></span></span><span class="pill '+x.status+'"></span></div><div class="meter"><i class="'+x.status+'"></i></div>';
+      d.querySelector('.nm').textContent=x.a;d.querySelector('.q').textContent=INFO[x.a].q;
+      d.querySelector('.pill').textContent=LABEL[x.status];
+      d.querySelector('.meter i').style.width=Math.max(x.p,6)+'%';
+      host.appendChild(d);
+    });
+    var sh=$('steps');sh.innerHTML='';
+    var weak=ranked.filter(function(x){return x.status!=='ok'}).slice(0,3);
+    $('steps-h').textContent=weak.length?'Fix in this order':'Keep it this way';
+    if(!weak.length){sh.appendChild(el('p',null,'All six causes look in place. Pick one result AI should improve, measure it each quarter, and check that the number really changes.'))}
+    weak.forEach(function(x,i){
+      var s=el('div','stp');s.appendChild(el('div','num',String(i+1)));
+      var b=el('div');b.appendChild(el('div','t',x.a+' \u00B7 '+LABEL[x.status].toLowerCase()));
+      b.appendChild(el('div','w',INFO[x.a].s[x.status]));
+      var dd=el('div','do');var sg=el('strong',null,'First step: ');dd.appendChild(sg);dd.appendChild(document.createTextNode(INFO[x.a].step));b.appendChild(dd);
+      s.appendChild(b);sh.appendChild(s);
+    });
+    renderLabor();
+    $('msg').value='I just took the AI Value Realization Check. It asks 10 questions about whether AI spending is turning into business results. Worth five minutes if you are spending on AI: '+location.href;
+  }
+
+  function renderLabor(){
+    var ppl=val('ppl'),hrs=val('hrs'),lb=$('labor');
+    lb.hidden=!(known(ppl)&&known(hrs));
+    if(lb.hidden)return;
+    function total(n){return Math.round(ppl.v*hrs.v*n*52/100)*100}
+    $('lbig').textContent=usd(total(st.rate));
+    var t=$('lt');t.innerHTML='';
+    function row(a,b){var r=document.createElement('tr');var c1=document.createElement('td');c1.textContent=a;var c2=document.createElement('td');if(typeof b==='string')c2.textContent=b;else c2.appendChild(b);r.appendChild(c1);r.appendChild(c2);t.appendChild(r)}
+    row(String(ppl.v),'people affected');
+    row('\u00D7 '+hrs.v,'hours lost each week, per person');
+    var rs=document.createElement('span');rs.className='rate';rs.appendChild(document.createTextNode('\u00D7 $'));
+    var inp=document.createElement('input');inp.id='rate';inp.setAttribute('inputmode','numeric');inp.setAttribute('aria-label','Cost per hour, pay plus benefits');inp.value=st.rate;rs.appendChild(inp);
+    var rc=document.createElement('span');rc.appendChild(rs);rc.appendChild(document.createTextNode(' cost per hour, pay plus benefits'));
+    var r3=document.createElement('tr');var c3=document.createElement('td');c3.colSpan=2;c3.appendChild(rs);c3.appendChild(document.createTextNode(' cost per hour, pay plus benefits'));r3.appendChild(c3);t.appendChild(r3);
+    row('\u00D7 52','weeks');
+    row('=',usd(total(st.rate))+' a year');
+    inp.addEventListener('input',function(){var n=parseInt(this.value.replace(/[^0-9]/g,''),10);if(n>0){st.rate=n;$('lbig').textContent=usd(total(n));t.lastChild.lastChild.textContent=usd(total(n))+' a year';save()}});
+  }
+
+  function payload(){
+    var sc=score(),ranked=sc.slice().sort(function(x,y){return x.p-y.p||x.k-y.k}),v=verdict(sc),o={};
+    MQ.forEach(function(m){var x=val(m.k);o[m.k]=x?x.t:''});
+    var areas={};sc.forEach(function(x){areas[x.a]=x.p});
+    return Object.assign({firstName:lead.fn,lastName:lead.ln,email:lead.em,company:lead.co,consent:true,'bot-field':lead.bf||'',industry:st.industry,verdict:v.k,weakestCause:ranked[0].a,areaScores:areas},o);
+  }
+  function submitLead(p){
+    return fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,s:r.status,j:j}},function(){return {ok:r.ok,s:r.status,j:{}}})});
+  }
+
+  function go(){
+    if(st.view==='quiz'){show('quiz');renderQ()}
+    else if(st.view==='money'){show('money');renderMoney(1)}
+    else if(st.view==='money2'){show('money2');renderMoney(2)}
+    else if(st.view==='gate'||st.view==='result'){show('gate');$('testbar').hidden=LIVE}
+    else show('intro');
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=ind]'),function(r){
+    r.addEventListener('change',function(){st.industry=r.value;$('start').disabled=false;save()});
+  });
+  $('start').addEventListener('click',function(){if(!st.industry)return;st.answers=[];st.step=0;st.money={};show('quiz');renderQ()});
+  Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){
+    b.addEventListener('click',function(){
+      st.answers[st.step]=parseInt(b.getAttribute('data-v'),10);
+      if(st.step+1>=qs().length){show('money');renderMoney(1)}
+      else{st.step++;renderQ();save()}
+    });
+  });
+  $('back').addEventListener('click',function(){if(st.step>0){st.step--;renderQ();save()}});
+  $('mback').addEventListener('click',function(){st.step=qs().length-1;show('quiz');renderQ()});
+  $('mnext').addEventListener('click',function(){show('money2');renderMoney(2)});
+  $('m2back').addEventListener('click',function(){show('money');renderMoney(1)});
+  $('m2next').addEventListener('click',function(){$('testbar').hidden=LIVE;show('gate')});
+  $('gback').addEventListener('click',function(){show('money2');renderMoney(2)});
+  $('gform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f={fn:$('fn').value.trim(),ln:$('ln').value.trim(),em:$('em').value.trim(),co:$('co').value.trim()},ok=true;
+    var msg={fn:'Enter your first name.',ln:'Enter your last name.',em:'Enter a work email, like name@company.com.',co:'Enter your company.'};
+    Object.keys(f).forEach(function(k){
+      var bad=!f[k]||(k==='em'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f[k]));
+      $('e-'+k).textContent=bad?msg[k]:'';if(bad)ok=false;
+    });
+    $('e-cn').textContent=$('cn').checked?'':'Tick the box so we can show and send your results.';
+    if(!$('cn').checked)ok=false;
+    $('e-form').textContent='';
+    if(!ok)return;
+    f.bf=$('bf').value;lead=f;
+    var btn=$('gbtn');btn.disabled=true;btn.textContent='Preparing your results...';
+    function reveal(){btn.disabled=false;btn.textContent='See my results';renderResult();show('result')}
+    if(!LIVE){reveal();return}
+    submitLead(payload()).then(function(x){
+      if(x.ok&&x.j.ok){reveal()}
+      else if(x.s>=400&&x.s<500){$('e-form').textContent=(x.j&&x.j.error)||'Please check your details.';btn.disabled=false;btn.textContent='See my results'}
+      else{reveal()}
+    }).catch(function(){reveal()});
+  });
+  $('again').addEventListener('click',function(){st.answers=[];st.step=0;st.money={};lead={};$('gform').reset();show('intro')});
+  $('copy').addEventListener('click',function(){
+    var t=$('msg');t.focus();t.select();var ok=false;
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){$('copied').textContent='Copied.'},function(){$('copied').textContent='Press Ctrl or Cmd + C to copy.'});ok=true}}catch(e){}
+    if(!ok)$('copied').textContent='Press Ctrl or Cmd + C to copy.';
+  });
+
+  function start(d){
+    if(d&&d.view){st=Object.assign(st,d)}
+    if(st.industry){var e=$('ind-'+st.industry);if(e){e.checked=true;$('start').disabled=false}}
+    go();
+  }
+  var hot=window.claude&&window.claude.hot;
+  if(hot&&hot.ready){hot.ready(function(d){start(d)})}else{start((hot&&hot.data)||{})}
+})();
+</script>
+</body>
+</html>
