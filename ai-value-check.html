@@ -63,17 +63,33 @@ button,input,textarea{font:inherit}
   #result .bottom b{font-size:32px}
   #result>p.note{margin-top:-8px!important}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<div class="brand">Align360</div>
 
-<section id="intro" aria-labelledby="t-intro">
-<style>
-#intro h1{font-size:clamp(34px,7vw,52px);line-height:1.08;font-weight:700}
-#intro .sub{font-size:21px;color:var(--gray);margin:14px 0 28px;max-width:34em}
+/* ---- v2: hero band, top bar, sample widget, gate preview, print ---- */
+body.v-intro .wrap{max-width:1080px}
+body.v-gate .wrap{max-width:980px}
+.wrap{padding-top:28px}
+body.v-intro .wrap{padding-top:34px}
+#topbar{position:sticky;top:0;z-index:20;background:var(--plum);color:#fff}
+.tb-in{max-width:1080px;margin:0 auto;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tb-brand{font-weight:700;letter-spacing:.18em;font-size:13px;color:var(--gold-soft)}
+.tb-r{font-size:14.5px;color:#efe4ea;text-align:right}
+.tb-r b{color:#fff;font-weight:700}
+.tb-track{height:3px;background:rgba(255,255,255,.16)}
+.tb-track i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+#band{background:var(--plum);color:#fff}
+.band-in{max-width:1080px;margin:0 auto;padding:20px 16px 0}
+.band-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;letter-spacing:.18em;font-size:13px;color:var(--gold-soft)}
+.band-top span:last-child{font-size:11px;letter-spacing:.16em;color:#cdb9c4}
+#band h1{color:#fff;font-size:clamp(36px,6.4vw,62px);line-height:1.04;margin:34px 0 14px;max-width:15em}
+#band .sub{font-size:clamp(18px,2.4vw,23px);color:#f1e6ec;max-width:30em;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border-top:1px solid rgba(255,255,255,.2)}
+.stat{padding:18px 14px 22px 0}
+.stat b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(26px,4vw,38px);color:var(--gold-soft);line-height:1}
+.stat span{display:block;margin-top:6px;font-size:14.5px;color:#e3d3dc}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.stat{border-bottom:1px solid rgba(255,255,255,.14)}}
+.igrid{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;align-items:start}
+.igrid>div{min-width:0}
+@media (min-width:960px){.igrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
 .picks{display:grid;gap:10px;margin:0;padding:0;border:0}
 .pick{position:relative}
 .pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
@@ -82,17 +98,165 @@ button,input,textarea{font:inherit}
 .pick .d{color:var(--gray);font-size:16px}
 .pick input:checked + label{border-color:var(--plum);background:var(--gold-soft)}
 .pick input:focus-visible + label{outline:3px solid var(--gold);outline-offset:2px}
+.cred{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--gray);font-size:16px}
+.cred b{color:var(--plum)}
+.half{background:var(--gold-soft);color:var(--plum);border-radius:10px;padding:10px 14px;font-weight:600;font-size:16px;margin:-8px 0 20px}
+/* sample result widget */
+.smp-fit{position:relative;width:100%;max-width:560px;margin:0 auto;overflow:hidden}
+.smp{width:492px;transform-origin:0 0;font-family:var(--body)}
+.sm-panel{position:relative;width:492px;height:376px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sm-sc{position:absolute;inset:0;padding:18px 20px;opacity:0;visibility:hidden}
+.sm-eb{font-weight:700;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.sm-A{background:var(--plum);color:#fff}
+.sm-A .sm-eb{color:var(--gold-soft)}
+.sm-h{font-family:var(--display);font-weight:700;font-size:36px;line-height:1.05;letter-spacing:-.02em;margin-top:14px}
+.sm-h em{font-style:normal;color:var(--gold-soft)}
+.sm-A .sm-p{font-size:17px;line-height:1.4;margin-top:16px;color:#efe4ea;max-width:400px}
+.sm-chips{position:absolute;left:20px;right:20px;bottom:20px;display:flex;gap:10px}
+.sm-chip{flex:1;border-radius:10px;padding:13px 12px;font-weight:700;font-size:15px;border:2px solid rgba(255,255,255,.28);color:#d9c6d1}
+.sm-chip.sm-on{background:var(--gold-soft);color:var(--plum);border-color:var(--gold-soft)}
+.sm-q{font-weight:700;font-size:20px;line-height:1.22;margin-top:8px;color:var(--ink)}
+.sm-q b{color:var(--gold)}
+.sm-pair{display:flex;gap:10px;margin-top:16px}
+.sm-box{flex:1;border-radius:11px;padding:13px 14px;border:1px solid}
+.sm-box .sm-l{font-weight:700;font-size:10px;letter-spacing:.14em}
+.sm-box .sm-n{font-family:var(--display);font-weight:700;font-size:25px;margin-top:3px}
+.sm-g{background:#DDEBE1;border-color:#BCD7C5;color:#2f6a43}
+.sm-r{background:#F6DDD8;border-color:#E8BDB5;color:var(--bad)}
+.sm-pr{margin-top:18px}
+.sm-lab{display:flex;justify-content:space-between;font-size:14.5px;color:var(--gray);margin-bottom:5px}
+.sm-lab b{color:var(--ink);font-weight:700}
+.sm-tr{height:15px;background:#EFE7DD;border-radius:99px;overflow:hidden}
+.sm-tr i{display:block;height:100%;width:0;border-radius:99px}
+.sm-gap{margin-top:20px;font-weight:700;font-size:18px;color:var(--ink)}
+.sm-hd{font-family:var(--display);font-weight:700;font-size:23px;color:var(--plum);margin-top:6px}
+.sm-row{display:flex;align-items:center;gap:12px;margin-top:20px}
+.sm-nm{width:96px;font-weight:700;font-size:16px;color:var(--plum)}
+.sm-m{flex:1;height:12px;background:#EFE7DD;border-radius:99px;overflow:hidden}
+.sm-m i{display:block;height:100%;width:0;border-radius:99px}
+.sm-pl{width:108px;text-align:center;font-weight:700;font-size:12px;border-radius:99px;padding:4px 0;opacity:0}
+.sm-stuck{background:#F6DDD8;color:var(--bad)}.sm-partly{background:#FBEBC8;color:#7A5410}.sm-ok{background:#DDEBE1;color:#2f6a43}
+.sm-st{display:flex;gap:14px;margin-top:24px;align-items:flex-start}
+.sm-num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--plum);color:#fff;font-family:var(--display);font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
+.sm-t{font-weight:700;font-size:18px;color:var(--plum)}
+.sm-w{font-size:15px;line-height:1.35;color:var(--gray);margin-top:4px;background:var(--cream);border-radius:8px;padding:7px 11px}
+.sm-big{font-family:var(--display);font-weight:700;font-size:68px;letter-spacing:-.02em;color:var(--gold);line-height:1;margin-top:16px}
+.sm-sub{font-size:15px;color:var(--gray);margin-top:4px}
+.sm-eq{display:flex;gap:7px;margin-top:24px}
+.sm-x{flex:1;background:var(--cream);border:1px solid var(--line);border-radius:9px;padding:11px 4px;text-align:center}
+.sm-x b{display:block;font-family:var(--display);font-weight:700;font-size:22px;color:var(--plum)}
+.sm-x span{font-size:11.5px;font-weight:600;color:var(--gray)}
+.sm-note{font-size:13.5px;color:var(--gray);margin-top:22px;line-height:1.35}
+.sm-tabs{display:flex;gap:6px;margin-top:12px}
+.sm-tab{flex:1}
+.sm-tab .sm-bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.sm-tab .sm-bar i{display:block;height:100%;width:0;background:var(--gold)}
+.sm-tab span{display:block;margin-top:5px;font-weight:700;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#9a8b92}
+.sm-tab.sm-cur span{color:var(--plum)}
+.sm-cap{margin:10px auto 0;text-align:center;font-size:13.5px;color:var(--gray);max-width:560px}
+/* gate preview */
+.gwrap{display:grid;gap:30px}
+@media (min-width:900px){.gwrap{grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}}
+.gprev{display:none}
+@media (min-width:900px){.gprev{display:block;margin-top:6px}}
+.gp-card{background:var(--plum);color:#fff;border-radius:14px;padding:22px;position:relative;overflow:hidden}
+.gp-eb{font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+.gp-blur{filter:blur(7px);margin-top:14px;user-select:none}
+.gp-blur .t{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.08}
+.gp-blur .t em{font-style:normal;color:var(--gold-soft)}
+.gp-blur .b{height:12px;border-radius:99px;background:rgba(255,255,255,.28);margin-top:16px}
+.gp-lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);width:54px;height:54px;border-radius:50%;background:var(--gold-soft);display:flex;align-items:center;justify-content:center}
+.gp-list{list-style:none;margin:16px 0 0;padding:0}
+.gp-list li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}
+.gp-list li:last-child{border-bottom:0}
+.gp-list svg{flex:none}
+/* print: a clean copy of the result */
+.printonly{display:none}
+@media print{
+  @page{size:Letter;margin:.4in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff}
+  body{font-size:12.5px;zoom:.78}
+  #topbar,#band,#sharecard,#deepcard,#pdfrow,.bottom .btn,#result>p.note{display:none!important}
+  .printonly{display:block;font-size:12px;color:var(--gray);margin-top:6px}
+  .wrap{max-width:none!important;padding:0!important}
+  #result:not([hidden]){display:grid!important;grid-template-columns:1fr 1fr;gap:9px}
+  #result>*{margin:0!important;grid-column:1/-1;break-inside:avoid}
+  #result>.hero,#result>#splitcard{grid-column:span 1}
+  #result>.card{padding:11px!important}
+  #result h2{font-size:15px!important;margin-bottom:6px!important}
+  #result #r-h{font-size:26px!important}
+  #result .hero{padding:16px!important;display:block!important}
+  #result .hero p{font-size:13px!important}
+  .side ul{font-size:11.5px}
+  .ct{font-size:19px!important}
+  .pn .b{font-size:20px!important}
+  .pn{padding:9px 12px!important}
+  .grid2{grid-template-columns:1fr 1fr!important;gap:12px!important}
+  .rows{gap:7px!important}
+  .steps{grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
+  .stp{grid-template-columns:1fr!important;gap:6px!important}
+  .stp .do{font-size:11.5px}
+  .big{font-size:42px!important}
+  .mt{font-size:12px!important}
+  .bottom{padding:12px 16px!important}
+  .bottom b{font-size:16px!important}
+  .fine{font-size:10px;margin-top:8px}
+  #again,.link{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<h1 id="t-intro">AI Value Realization Check</h1>
-<p class="sub">Is your AI spending turning into business results? Answer 10 questions and see where it's stuck.</p>
-<fieldset class="picks" aria-labelledby="pick-h">
-  <legend id="pick-h" style="font-weight:700;margin-bottom:10px;padding:0">First, which fits you best?</legend>
-  <div class="pick"><input type="radio" name="ind" id="ind-pe" value="pe"><label for="ind-pe"><span class="n">PE-backed or portfolio company</span><span class="d">Owned by a private equity firm, or you work with one.</span></label></div>
-  <div class="pick"><input type="radio" name="ind" id="ind-legacy" value="legacy"><label for="ind-legacy"><span class="n">Owner-led business</span><span class="d">Inspection, maintenance, calibration, environmental and similar field and technical services.</span></label></div>
-  <div class="pick"><input type="radio" name="ind" id="ind-other" value="other"><label for="ind-other"><span class="n">Something else</span><span class="d">Any other business.</span></label></div>
-</fieldset>
-<div style="margin-top:24px"><button class="btn" id="start" disabled>Start the check</button></div>
-<p class="note" style="margin-top:14px">About five minutes. Before your results, we'll ask for your name, work email and company.</p>
+</head>
+<body>
+<div id="topbar" hidden><div class="tb-in"><span class="tb-brand">ALIGN360</span><span class="tb-r" id="tbr"></span></div><div class="tb-track" id="tbtrack"><i id="tbfill"></i></div></div>
+<div id="band">
+  <div class="band-in">
+    <div class="band-top"><span>ALIGN360</span><span>PEOPLE + SYSTEMS + RESULTS</span></div>
+    <h1 id="t-intro">AI Value Realization Check</h1>
+    <p class="sub">Is your AI spending turning into business results? Answer 10 questions and see where it's stuck.</p>
+    <div class="stats">
+      <div class="stat"><b>10</b><span>questions</span></div>
+      <div class="stat"><b>7</b><span>quick estimates</span></div>
+      <div class="stat"><b>4 min</b><span>about, to finish</span></div>
+      <div class="stat"><b>1</b><span>labor-time estimate</span></div>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+
+<section id="intro" aria-label="Start the check">
+<div class="igrid">
+  <div>
+    <fieldset class="picks" aria-labelledby="pick-h">
+      <legend id="pick-h" style="font-weight:700;font-size:20px;margin-bottom:12px;padding:0">First, which fits you best?</legend>
+      <div class="pick"><input type="radio" name="ind" id="ind-pe" value="pe"><label for="ind-pe"><span class="n">PE-backed or portfolio company</span><span class="d">Owned by a private equity firm, or you work with one.</span></label></div>
+      <div class="pick"><input type="radio" name="ind" id="ind-legacy" value="legacy"><label for="ind-legacy"><span class="n">Owner-led business</span><span class="d">Inspection, maintenance, calibration, environmental and similar field and technical services.</span></label></div>
+      <div class="pick"><input type="radio" name="ind" id="ind-other" value="other"><label for="ind-other"><span class="n">Something else</span><span class="d">Any other business.</span></label></div>
+    </fieldset>
+    <div style="margin-top:24px"><button class="btn" id="start" disabled>Start the check</button></div>
+    <p class="note" style="margin-top:14px">Free. We'll ask for your name and work email before you see your results.</p>
+    <p class="cred"><b>Built by Samuel Ngu, founder of Align360.</b> Background in fund strategy, product development and M&amp;A advisory.</p>
+  </div>
+  <div>
+    <figure style="margin:0" role="img" aria-label="Animated sample of the results page: a verdict, the plan against results so far, six causes scored, the fix order and an estimated labor time figure.">
+      <div class="smp-fit" id="smpfit"><div class="smp" id="smp" aria-hidden="true">
+        <div class="sm-panel">
+          <div class="sm-sc sm-A" id="smA"><div class="sm-eb">What your answers point to</div><div class="sm-h">Your answers point to an <em>execution</em> problem.</div><div class="sm-p">Your leaders agree on priorities. The gap is more likely in how the work gets done.</div><div class="sm-chips"><div class="sm-chip">Strategy problem</div><div class="sm-chip sm-on">Execution problem</div></div></div>
+          <div class="sm-sc" id="smB"><div class="sm-eb">Plan vs reality</div><div class="sm-q">You expected <b>$25K to $100K</b> back.<br>You've seen <b>under $25K</b>.</div>
+            <div class="sm-pair"><div class="sm-box sm-g"><div class="sm-l">THE PLAN</div><div class="sm-n">$25K to $100K</div></div><div class="sm-box sm-r"><div class="sm-l">SO FAR</div><div class="sm-n">Under $25K</div></div></div>
+            <div class="sm-pr"><div class="sm-lab"><span>Money seen against money expected</span><b id="smmv">about 20%</b></div><div class="sm-tr"><i id="smmb" style="background:var(--bad)"></i></div></div>
+            <div class="sm-pr"><div class="sm-lab"><span>Time used against time expected</span><b id="smtv">about 50%</b></div><div class="sm-tr"><i id="smtb" style="background:var(--plum)"></i></div></div>
+            <div class="sm-gap" id="smgp">The gap is roughly $50,000.</div></div>
+          <div class="sm-sc" id="smC"><div class="sm-eb">The six causes</div><div class="sm-hd">Where it's stuck</div><div id="smrows"></div></div>
+          <div class="sm-sc" id="smD"><div class="sm-eb">Your plan</div><div class="sm-hd">Fix in this order</div><div id="smsteps"></div></div>
+          <div class="sm-sc" id="smE"><div class="sm-eb">The math, shown</div><div class="sm-hd">Estimated labor time affected</div><div class="sm-big" id="smbig">$0</div><div class="sm-sub">each year</div><div class="sm-eq" id="smeq"></div><div class="sm-note">Rough estimate from your own answers. Time lost is not the same as cash you can save.</div></div>
+        </div>
+        <div class="sm-tabs" id="smtabs"></div>
+      </div></div>
+      <figcaption class="sm-cap">Sample result. Illustrative numbers.</figcaption>
+    </figure>
+  </div>
+</div>
 </section>
 
 <section id="quiz" hidden aria-live="polite">
@@ -107,8 +271,8 @@ button,input,textarea{font:inherit}
 .opt:hover,.opt.sel{border-color:var(--plum);background:var(--gold-soft)}
 .back{margin-top:18px}
 </style>
-<div class="prog"><span id="qnum">Question 1 of 10</span><span id="qarea"></span></div>
-<div class="track" aria-hidden="true"><i id="bar"></i></div>
+<div class="prog"><span id="qarea"></span></div>
+<div class="half" id="half" hidden>Halfway there. Next: a few quick estimates that build your dollar figure.</div>
 <h2 id="qtext"></h2>
 <div class="opts" role="group" aria-labelledby="qtext">
   <button class="opt" data-v="2">Yes<small>This is in place.</small></button>
@@ -130,22 +294,21 @@ button,input,textarea{font:inherit}
 .eb{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-size:14px}
 .navrow{margin-top:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 </style>
-<p class="eb">A few estimates · 1 of 2</p>
 <h2 class="mh" id="m-h">The money and the timing</h2>
-<p class="note">Rough is fine. Pick the closest range.</p>
+<p class="note">These build your dollar figure. Rough is fine. Pick the closest range.</p>
 <div id="mq1"></div>
 <div class="navrow"><button class="btn" id="mnext" disabled>Continue</button><button class="link" id="mback">Back</button></div>
 </section>
 
 <section id="money2" hidden aria-labelledby="m2-h">
-<p class="eb">A few estimates · 2 of 2</p>
 <h2 class="mh" id="m2-h">Where the time goes</h2>
-<p class="note">Rough is fine. Pick the closest range.</p>
+<p class="note">This shows how much working time is at stake. Rough is fine. Pick the closest range.</p>
 <div id="mq2"></div>
 <div class="navrow"><button class="btn" id="m2next" disabled>Continue</button><button class="link" id="m2back">Back</button></div>
 </section>
 
 <section id="gate" hidden aria-labelledby="g-h">
+<div class="gwrap"><div class="gleft">
 <style>
 .gf{display:grid;gap:14px;margin:22px 0 6px;grid-template-columns:1fr 1fr}
 .gf .full{grid-column:1/-1}
@@ -170,6 +333,21 @@ button,input,textarea{font:inherit}
 <p class="note">We save your answers with your contact details so Samuel can follow up with you. They are not sold.</p>
 <div class="testbar" id="testbar" hidden>Test build. Lead capture only works on samuelngu.com, so nothing is saved here.</div>
 <button class="link" id="gback" style="margin-top:10px">Back</button>
+</div>
+<aside class="gprev" aria-label="What your result includes">
+  <div class="gp-card" aria-hidden="true">
+    <div class="gp-eb">Your result is ready</div>
+    <div class="gp-blur"><div class="t">Your answers point to an <em>xxxxxxxxx</em> problem.</div><div class="b" style="width:92%"></div><div class="b" style="width:70%"></div><div class="b" style="width:84%"></div></div>
+    <div class="gp-lock"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4A2238" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  </div>
+  <ul class="gp-list">
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Strategy or execution problem</li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Your plan against what you've seen</li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Six causes, scored</li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>The order to fix them in</li>
+    <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Labor time estimate, with the math</li>
+  </ul>
+</aside></div>
 </section>
 
 <section id="result" hidden aria-labelledby="r-h">
@@ -320,7 +498,8 @@ button,input,textarea{font:inherit}
   <div class="row"><a class="btn alt" href="https://samuelngu.com/scorecard">Take the risk scorecard</a></div>
 </div>
 
-<button class="link" id="again">Start over</button>
+<div class="row" id="pdfrow"><button class="btn alt" id="pdf" type="button">Save as PDF</button><button class="link" id="again">Start over</button></div>
+<p class="printonly">AI Value Realization Check at samuelngu.com/ai-value-check. Questions: samuel@align360.io</p>
 <p class="fine">This is a self-assessment based on your answers. Figures are estimates built from what you entered. It isn't a prediction or a promise of results.</p>
 </section>
 </div>
@@ -405,17 +584,29 @@ button,input,textarea{font:inherit}
   var lead={};
   var LIVE=/(^|\.)samuelngu\.com$/.test(location.hostname);
 
+  /* top bar: one progress line across the whole assessment (10 questions + 2 estimate screens) */
+  function fmtLeft(sec){var m=Math.round(sec/60);return sec<60?'Under a minute left':(m<=1?'About 1 min left':'About '+m+' min left')}
+  function setTop(v){
+    var tb=$('topbar');if(v==='intro'){tb.hidden=true;return}
+    tb.hidden=false;var label='',frac=null,left=0,n=qs().length;
+    if(v==='quiz'){label='Question '+(st.step+1)+' of '+n;frac=st.step/(n+2);left=(n-st.step)*15+75}
+    else if(v==='money'){label='Estimates 1 of 2';frac=n/(n+2);left=75}
+    else if(v==='money2'){label='Estimates 2 of 2';frac=(n+1)/(n+2);left=25}
+    else if(v==='gate'){label='Last step'}
+    else{label='Your result'}
+    $('tbr').innerHTML=frac===null?label:'<b>'+label+'</b> \u00B7 '+fmtLeft(left);
+    $('tbtrack').hidden=(frac===null);$('tbfill').style.width=(frac===null?0:Math.round(frac*100))+'%';
+  }
   function qs(){return CORE.concat(st.industry?EXTRA[st.industry]:[])}
   var VIEWS=['intro','quiz','money','money2','gate','result'];
-  function show(v){st.view=v;document.body.classList.toggle('res',v==='result');VIEWS.forEach(function(id){$(id).hidden=(id!==v)});window.scrollTo(0,0);save()}
+  function show(v){st.view=v;document.body.classList.toggle('res',v==='result');document.body.classList.toggle('v-intro',v==='intro');document.body.classList.toggle('v-gate',v==='gate');$('band').hidden=(v!=='intro');setTop(v);VIEWS.forEach(function(id){$(id).hidden=(id!==v)});window.scrollTo(0,0);save()}
   function save(){try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(function(){return JSON.parse(JSON.stringify(st))})}catch(e){}}
 
   function renderQ(){
     var q=qs(),i=st.step,item=q[i];
-    $('qnum').textContent='Question '+(i+1)+' of '+q.length;
+    setTop('quiz');$('half').hidden=(i!==5);
     $('qarea').textContent=item.a;
     $('qtext').textContent=item.q;
-    $('bar').style.width=(i/q.length*100)+'%';
     Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){
       b.classList.toggle('sel',st.answers[i]!==undefined&&String(st.answers[i])===b.getAttribute('data-v'));
     });
@@ -637,10 +828,51 @@ button,input,textarea{font:inherit}
     if(!ok)$('copied').textContent='Press Ctrl or Cmd + C to copy.';
   });
 
+  /* ---- animated sample result on the landing page ---- */
+  var SM={T:16,causes:[['Skills',15,'stuck','Stuck'],['Capacity',50,'partly','Partly in place'],['Process',50,'partly','Partly in place'],['Priorities',75,'ok','In place'],['Dependency',75,'ok','In place'],['Decisions',100,'ok','In place']],
+    steps:[['Skills \u00B7 stuck','Ask the people closest to the work where AI could help.'],['Capacity \u00B7 partly in place','Decide what the freed hours will be used for.'],['Process \u00B7 partly in place','Map one workflow and time each step.']],
+    eq:[['28','people'],['\u00D7 5','hours a week'],['\u00D7 $75','per hour'],['\u00D7 52','weeks']],
+    sc:[['smA',0.8,3.2],['smB',3.2,6.2],['smC',6.2,8.8],['smD',8.8,10.8],['smE',10.8,14.7]],
+    tabs:['Verdict','Plan vs reality','Six causes','Fix order','Labor time'],col:{stuck:'#B5412A',partly:'#D9A03A',ok:'#2E7D5B'}};
+  function smInit(){
+    $('smtabs').innerHTML=SM.tabs.map(function(n,i){return '<div class="sm-tab" id="smt'+i+'"><div class="sm-bar"><i></i></div><span>'+n+'</span></div>'}).join('');
+    $('smrows').innerHTML=SM.causes.map(function(c,i){return '<div class="sm-row"><div class="sm-nm">'+c[0]+'</div><div class="sm-m"><i id="smm'+i+'" style="background:'+SM.col[c[2]]+'"></i></div><div class="sm-pl sm-'+c[2]+'" id="smp'+i+'">'+c[3]+'</div></div>'}).join('');
+    $('smsteps').innerHTML=SM.steps.map(function(x,i){return '<div class="sm-st" id="smst'+i+'"><div class="sm-num">'+(i+1)+'</div><div><div class="sm-t">'+x[0]+'</div><div class="sm-w">'+x[1]+'</div></div></div>'}).join('');
+    $('smeq').innerHTML=SM.eq.map(function(e,i){return '<div class="sm-x" id="smx'+i+'"><b>'+e[0]+'</b><span>'+e[1]+'</span></div>'}).join('');
+    smFit();
+  }
+  function smFit(){var f=$('smpfit'),m=$('smp');if(!f||!m)return;var k=Math.min(f.clientWidth/492,1.14);m.style.transform='scale('+k+')';f.style.height=(m.offsetHeight*k)+'px';m.parentNode.style.maxWidth=(492*1.14)+'px'}
+  function cl(x,a,b){return Math.max(a,Math.min(b,x))}
+  function ez(p){return 1-Math.pow(1-p,3)}
+  function pp(p){var c=1.5;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)}
+  function smRender(t){
+    t=t%SM.T;var pin=ez(cl((t-0.3)/0.6,0,1)),out=t>14.7?cl((t-14.7)/0.9,0,1):0,body=pin*(1-out);
+    var panel=document.querySelector('.sm-panel');panel.style.opacity=body;panel.style.transform='translateY('+((1-pin)*14)+'px)';$('smtabs').style.opacity=body;
+    SM.sc.forEach(function(x,i){
+      var el=$(x[0]),a=x[1],b=x[2],o=1;if(t<a||t>b)o=0;else{if(t<a+0.35)o=(t-a)/0.35;if(t>b-0.3&&i<4)o=Math.min(o,(b-t)/0.3)}
+      o=cl(o,0,1);el.style.opacity=o;el.style.visibility=o>0?'visible':'hidden';el.style.transform='translateY('+((1-ez(cl((t-a)/0.5,0,1)))*10)+'px)';
+      var tb=$('smt'+i);tb.classList.toggle('sm-cur',t>=a&&(t<b||i===4));tb.querySelector('i').style.width=(100*cl((t-a)/(b-a),0,1))+'%';
+    });
+    var b0=3.2;$('smmb').style.width=(20*ez(cl((t-b0-0.9)/0.9,0,1)))+'%';$('smtb').style.width=(50*ez(cl((t-b0-1.3)/0.9,0,1)))+'%';
+    $('smmv').style.opacity=cl((t-b0-1.5)/0.3,0,1);$('smtv').style.opacity=cl((t-b0-1.9)/0.3,0,1);$('smgp').style.opacity=cl((t-b0-2.2)/0.4,0,1);
+    var c0=6.2;SM.causes.forEach(function(c,i){var s0=c0+0.35+i*0.28;$('smm'+i).style.width=(c[1]*ez(cl((t-s0)/0.6,0,1)))+'%';var q=cl((t-s0-0.35)/0.3,0,1);$('smp'+i).style.opacity=q;$('smp'+i).style.transform='scale('+(0.8+0.2*pp(q))+')'});
+    var d0=8.8;SM.steps.forEach(function(x,i){var q=cl((t-d0-0.3-i*0.45)/0.4,0,1),e=$('smst'+i);e.style.opacity=q;e.style.transform='translateY('+((1-ez(q))*10)+'px)'});
+    var e0=10.8,n=Math.round(546*ez(cl((t-e0-0.8)/1.1,0,1)));$('smbig').textContent='$'+(n>0?n+',000':'0');
+    SM.eq.forEach(function(e,i){var q=cl((t-e0-0.2-i*0.18)/0.3,0,1);$('smx'+i).style.opacity=q;$('smx'+i).style.transform='scale('+(0.85+0.15*pp(q))+')'});
+  }
+  function smStart(){
+    smInit();
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){smRender(13.6);return}
+    var t0=performance.now();
+    (function tick(now){if(st.view==='intro'&&!document.hidden)smRender((now-t0)/1000);requestAnimationFrame(tick)})(performance.now());
+  }
+  window.addEventListener('resize',smFit);
+  $('pdf').addEventListener('click',function(){try{window.print()}catch(e){}});
+
   function start(d){
     if(d&&d.view){st=Object.assign(st,d)}
     if(st.industry){var e=$('ind-'+st.industry);if(e){e.checked=true;$('start').disabled=false}}
-    go();
+    go();smStart();
   }
   var hot=window.claude&&window.claude.hot;
   if(hot&&hot.ready){hot.ready(function(d){start(d)})}else{start((hot&&hot.data)||{})}
