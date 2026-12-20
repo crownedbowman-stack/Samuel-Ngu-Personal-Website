@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The 5-Point Organizational Risk Scorecard | Align360</title>
-<meta name="description" content="Take the 10-minute Organizational Risk Scorecard online. Answer 15 yes or no questions and see your results, with explanations and a first move, as soon as you finish.">
+<meta name="description" content="Take the 3-minute Organizational Risk Scorecard online. Answer 15 yes or no questions and see your results, with explanations and a first move, as soon as you finish.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Samuel Ngu">
@@ -189,9 +189,71 @@ footer .brand{font-size:13px}
  details.dd summary{grid-template-columns:1fr 24px}details.dd summary .tag{display:none}
 }
 
+
+/* v2 upgrade */
+.ig{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.ig>*{min-width:0}
+.cred{font-size:15px;color:#D9C9DE;margin-top:14px;max-width:560px}
+.cred b{color:var(--gold);font-weight:500}
+.smp{background:var(--card);border:1px solid #4A2A5A;border-top:3px solid var(--gold);padding:20px 22px;color:#FBF8FB}
+.smp-t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:14px}
+.smp-t span:last-child{color:#BFA9BB}
+.smp-hero{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.smp-hero b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:76px;line-height:.9;color:var(--gold)}
+.smp-hero span{color:#D9C9DE;font-size:18px}
+.smp-hero em{font-style:normal;font-family:'Cormorant Garamond',serif;font-size:28px;color:#FBF8FB;margin-left:auto}
+.smp-r{display:grid;grid-template-columns:1fr 96px 74px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid #3A1F48;font-size:15px}
+.smp-r .pips i{height:10px;background:#3A1F48}
+.smp-r .pips.ok i.on{background:#5FA27F}.smp-r .pips.watch i.on{background:#D9B77A}.smp-r .pips.act i.on{background:#E0456F}
+.smp-r .tag{font-size:11px;letter-spacing:.08em;white-space:nowrap}
+.smp-r .tag.ok{color:#8FCBAA}.smp-r .tag.watch{color:#D9B77A}.smp-r .tag.act{color:#F07A9B}
+.smp-v{margin-top:12px;font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.2;color:#FBF8FB}
+.smp-v em{font-style:normal;color:var(--gold)}
+.smp-f{margin-top:10px;background:rgba(255,255,255,.06);border-left:3px solid var(--gold);padding:9px 12px;font-size:14.5px;color:#E9DFE9}
+.smp .pips i.on{transform-origin:left;animation:smpin 9s ease-in-out infinite}
+.smp-r:nth-of-type(4) .pips i.on{animation-delay:.4s}.smp-r:nth-of-type(5) .pips i.on{animation-delay:.8s}.smp-r:nth-of-type(6) .pips i.on{animation-delay:1.2s}.smp-r:nth-of-type(7) .pips i.on{animation-delay:1.6s}
+.smp-hero,.smp-v,.smp-f{animation:smpfade 9s ease-in-out infinite}
+@keyframes smpin{0%{transform:scaleX(0);opacity:0}12%{transform:none;opacity:1}88%{opacity:1}100%{opacity:0}}
+@keyframes smpfade{0%{opacity:0}10%{opacity:1}88%{opacity:1}100%{opacity:0}}
+.halfnote{background:var(--soft);border-left:4px solid var(--gold);padding:10px 14px;font-size:16px;color:#4A3A52;margin:0 0 18px}
+.gprev{position:relative;border:1px solid var(--line);background:var(--light);padding:18px;margin:16px 0 4px;overflow:hidden}
+.gprev .gb{filter:blur(5px);opacity:.8;user-select:none}
+.gcard p.micro{font-size:13.5px}
+.gprev .gs{font-family:'Cormorant Garamond',serif;font-size:64px;line-height:.9;color:var(--gold2)}
+.gprev .gs small{font-size:18px;color:#6B5B70;margin-left:8px}
+.gprev .gr{display:grid;grid-template-columns:1fr 90px;gap:12px;align-items:center;margin-top:10px;font-size:15px}
+.gprev .gr i{display:block;height:10px;background:linear-gradient(90deg,var(--mag) var(--w),#EADFE8 var(--w))}
+.gprev .lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.gprev .lock span{background:var(--dark);color:var(--gold);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;padding:9px 16px}
+.verdict{font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.2;color:var(--gold);margin:0 0 8px;max-width:560px}
+.twocards{display:grid;grid-template-columns:1fr;gap:18px;margin:34px 0 8px}
+.twocards .nc{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:24px 26px;display:flex;flex-direction:column;gap:10px}
+.twocards .nc h3{font-size:28px}
+.twocards .nc p{font-size:16px}
+.twocards .nc textarea{width:100%;min-height:120px;border:1px solid #B9A8B6;padding:10px;font:inherit;font-size:15px;color:var(--ink);resize:vertical}
+.twocards .nc .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:auto}
+.twocards .nc .btn{align-self:flex-start}
+@media (min-width:960px){
+ .wrap{max-width:1120px}
+ .quiz .wrap,.gate .wrap{max-width:980px}
+ .ig{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:52px;align-items:center}
+ .res .rhero{padding:44px 52px}
+ .res .score b{font-size:140px}
+ .res .rhero h2{font-size:60px}
+ .chartwrap{grid-template-columns:500px 1fr}
+ .radar svg{max-width:500px}
+ .twocards{grid-template-columns:1fr 1fr}
+ .start{padding:34px 40px}
+}
+@media (max-width:860px){.smp-r{grid-template-columns:1fr 80px 66px}.smp-hero b{font-size:64px}}
+
 @media print{
  body{background:#fff;font-size:11.5pt}
- .top,.intro,.areas,.quiz,.gate,.acts,.cta,footer,.warn,.noprint{display:none!important}
+ .top,.intro,.areas,.quiz,.gate,.acts,.cta,footer,.warn,.noprint,.twocards{display:none!important}
+ .res .rhero{padding:18px 22px}.res .score b{font-size:80px}.res .rhero h2{font-size:34px}
+ .chartwrap{grid-template-columns:300px 1fr!important}
+ details.dd .body{padding-bottom:10px}
+ body{zoom:.72}.sec-s,.tip{display:none}.connect{margin-top:12px;padding:14px 18px}.start{padding:16px 20px}.sec-t{margin-top:14px}
  .printhead{display:block;border-bottom:2px solid var(--dark);padding-bottom:10px;margin-bottom:14px}
  .printhead .brand{color:var(--dark);font-size:13px}
  .printhead p{font-size:11pt;color:#4A3A52;margin-top:4px}
@@ -214,12 +276,28 @@ footer .brand{font-size:13px}
 
   <!-- INTRO -->
   <section class="intro" id="intro">
-   <div class="k">Self-assessment for founders and operating leaders</div>
-   <h1>The 5-Point Organizational Risk Scorecard</h1>
-   <p class="sub">Find the execution bottlenecks hiding in your people and capacity. Answer 15 yes or no questions and see your results, with explanations and a first move, the moment you finish.</p>
-   <div class="chips"><span><b>15</b>yes or no questions</span><span><b>5</b>pressure points</span><span><b>10</b>minutes</span></div>
-   <button class="btn" id="start">Start the scorecard</button>
-   <p class="fine">This is a self-assessment for discussion. It looks at how work is set up, not at any named person.</p>
+   <div class="ig">
+    <div>
+     <div class="k">Self-assessment for founders and operating leaders</div>
+     <h1>The 5-Point Organizational Risk Scorecard</h1>
+     <p class="sub">Find the execution bottlenecks hiding in your people and capacity. Answer 15 yes or no questions and see your results, with explanations and a first move, the moment you finish.</p>
+     <div class="chips"><span><b>15</b>yes or no questions</span><span><b>5</b>pressure points</span><span><b>About 3</b>minutes</span><span><b>1</b>first move</span></div>
+     <button class="btn" id="start">Start the scorecard</button>
+     <p class="fine">Free. You'll see your results as soon as you finish. This is a self-assessment for discussion. It looks at how work is set up, not at any named person.</p>
+     <p class="cred">Built by <b>Samuel Ngu</b>, founder of Align360. Background in fund strategy, product development and M&amp;A advisory.</p>
+    </div>
+    <aside class="smp" aria-label="Sample result">
+     <div class="smp-t"><span>Sample result</span><span>Illustrative scores</span></div>
+     <div class="smp-hero"><b>9</b><span>out of 15</span><em>Pressure building</em></div>
+     <div class="smp-r"><span>Strategy vs. capacity</span><div class="pips watch"><i class="on"></i><i class="on"></i><i></i></div><span class="tag watch">Watch it</span></div>
+     <div class="smp-r"><span>Key-person dependency</span><div class="pips act"><i class="on"></i><i class="on"></i><i class="on"></i></div><span class="tag act">Act first</span></div>
+     <div class="smp-r"><span>Decision velocity</span><div class="pips watch"><i class="on"></i><i class="on"></i><i></i></div><span class="tag watch">Watch it</span></div>
+     <div class="smp-r"><span>Ownership clarity</span><div class="pips ok"><i class="on"></i><i></i><i></i></div><span class="tag ok">Steady</span></div>
+     <div class="smp-r"><span>Trapped knowledge</span><div class="pips ok"><i class="on"></i><i></i><i></i></div><span class="tag ok">Steady</span></div>
+     <p class="smp-v">Your pressure sits mostly in <em>key-person dependency</em>.</p>
+     <div class="smp-f"><b>First move:</b> name one person whose two-week absence would cost you money.</div>
+    </aside>
+   </div>
   </section>
  </div>
 </header>
@@ -243,7 +321,7 @@ footer .brand{font-size:13px}
  <!-- QUIZ -->
  <section class="quiz hidden" id="quiz">
   <div class="wrap">
-   <div class="prog"><span class="t" id="ptext">Section 1 of 5</span><div class="bar2"><i id="pbar"></i></div></div>
+   <div class="prog"><span class="t" id="ptext">Section 1 of 5 · About 3 min left</span><div class="bar2"><i id="pbar"></i></div></div>
    <div class="qcard" id="qcard"></div>
    <div class="nav">
     <button class="btn ghost" id="prev">Back</button>
@@ -262,10 +340,13 @@ footer .brand{font-size:13px}
      <div class="k">All 15 answered</div>
      <h2>Your results are ready.</h2>
      <p>Tell us who you are and you will see them right away, on this page.</p>
+     <div class="gprev" aria-hidden="true"><div class="gb"><div class="gs">00<small>out of 15</small></div>
+      <div class="gr"><span>Strategy vs. capacity</span><i style="--w:66%"></i></div><div class="gr"><span>Key-person dependency</span><i style="--w:100%"></i></div><div class="gr"><span>Decision velocity</span><i style="--w:33%"></i></div><div class="gr"><span>Ownership clarity</span><i style="--w:66%"></i></div><div class="gr"><span>Trapped knowledge</span><i style="--w:33%"></i></div></div>
+      <div class="lock"><span>Your result is ready</span></div></div>
      <ul>
       <li>Your total and your score in each of the five areas</li>
       <li>What each score suggests, and the signs to look for</li>
-      <li>One first move for your highest area</li>
+      <li>The order to work on them in, and one first move for your highest area</li>
       <li>A copy you can save as a PDF</li>
      </ul>
     </div>
@@ -293,6 +374,7 @@ footer .brand{font-size:13px}
     <div class="score"><b id="rtotal">0</b><span>out of 15</span></div>
     <div>
      <div class="k">Your total</div>
+     <div class="verdict" id="rverdict"></div>
      <h2 id="rband"></h2>
      <p id="rbtext"></p>
      <div class="meter" id="rmeter"></div>
@@ -300,32 +382,24 @@ footer .brand{font-size:13px}
     </div>
    </div>
 
-   <div class="next noprint">
-    <div class="nc">
-     <div class="k">Talk it through</div>
-     <h3>Discuss your results with Samuel</h3>
-     <p>Book a free 30-minute conversation about your highest-scoring area. Bring one real example and leave with a clear first move.</p>
-     <a class="btn" href="https://calendly.com/samuel-align360/30min" target="_blank" rel="noopener">Book a time with Samuel</a>
-    </div>
-   </div>
-
    <h2 class="sec-t">Where the pressure is</h2>
    <p class="sec-s">Each area scores 0 to 3. A higher score means the risk is showing up more strongly in the last 90 days.</p>
    <div class="chartwrap"><div class="radar" id="radar"></div><div class="chart" id="chart"></div></div>
 
-   <h2 class="sec-t">Start here</h2>
+   <h2 class="sec-t">Fix in this order</h2>
+   <p class="sec-s">Start with the first one. The next areas follow, strongest first.</p>
    <div id="starts"></div>
 
    <div class="cta">
     <div>
-     <h3>Want a second set of eyes on where to start?</h3>
-     <p>Book a 30-minute strategy conversation with Samuel about your highest-scoring area and whether Align360 is the right way to address it. Bring one real example.</p>
+     <h3>Want help turning this into a plan?</h3>
+     <p>Book a 30-minute strategy conversation with Samuel to see whether Align360 is the right way to address your highest-scoring area. Bring one real example.</p>
      <p class="steps">The path is simple, and you can stop at any point: a 30-minute call, then a paid discovery if there is a fit, then a 90-day pilot with a decision at day 90.</p>
     </div>
     <a class="btn" href="https://calendly.com/samuel-align360/30min" target="_blank" rel="noopener">Book a strategy conversation</a>
    </div>
 
-   <h2 class="sec-t" id="othert">The other areas</h2>
+   <h2 class="sec-t" id="othert">Then these, in order</h2>
    <p class="sec-s">Open any area for what the score suggests, the signs to look for, and a first move.</p>
    <div id="others"></div>
 
@@ -337,14 +411,9 @@ footer .brand{font-size:13px}
    <h2 class="sec-t">Reading your total</h2>
    <p class="sec-s"><b>0 to 4, mostly steady:</b> a sound base, so protect it as you grow. <b>5 to 9, pressure building:</b> several strains at once, so fix the highest first. <b>10 to 15, fragile:</b> the organization leans on a few people and habits, so make this a priority. A high score is a starting point, not a verdict.</p>
 
-   <div class="cta noprint">
-    <div>
-     <h3>Ready to act on your results?</h3>
-     <p>Book a free 30-minute conversation with Samuel about your results.</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px">
-     <a class="btn" href="https://calendly.com/samuel-align360/30min" target="_blank" rel="noopener">Book a time with Samuel</a>
-    </div>
+   <div class="twocards noprint">
+    <div class="nc"><div class="k">Look at the money side</div><h3>Take the AI Value Realization Check</h3><p>Ten questions on whether your AI spending is turning into business results, with a rough dollar estimate at the end.</p><a class="btn" href="https://samuelngu.com/ai-value-check">Take the AI Value Check</a></div>
+    <div class="nc"><div class="k">Get a second view</div><h3>Ask another leader to take it</h3><p>The gaps between two leaders' answers are often the most useful part. This shares the link only, not your answers.</p><label for="smsg" style="position:absolute;left:-9999px">Message to share</label><textarea id="smsg"></textarea><div class="row"><button class="btn ghost" id="scopy" type="button">Copy message</button><span class="micro" id="scopied" role="status"></span></div></div>
    </div>
 
    <div class="acts noprint">
@@ -397,6 +466,7 @@ footer .brand{font-size:13px}
    signs:['The same question gets answered again and again in chat.','Onboarding relies on shadowing instead of shared documents.','After someone leaves, you discover tasks nobody knew they did.'],
    move:'Pick the five processes your business could least afford to lose. Record a 10-minute walkthrough of each with the person who knows it best.'}
  ];
+ var LIVE=/(^|\.)samuelngu\.com$/.test(location.hostname);
  var A=S.map(function(){return [null,null,null]});
  var step=0, done=false, info={};
  var $=function(id){return document.getElementById(id)};
@@ -406,9 +476,9 @@ footer .brand{font-size:13px}
 
  function renderStep(){
   var s=S[step];
-  $('ptext').textContent='Section '+(step+1)+' of 5';
-  $('pbar').style.width=((step)/5*100)+'%';
-  var h='<div class="num">0'+(step+1)+'</div><h2>'+s.n+'</h2><p class="why">'+s.why+'</p>';
+  var secLeft=(15-3*step)*12;
+  $('ptext').textContent='Section '+(step+1)+' of 5 · '+(secLeft<=40?'Under a minute left':'About '+Math.round(secLeft/60)+' min left');
+  var h=(step===3?'<p class="halfnote">Past halfway. Two sections left, then your results.</p>':'')+'<div class="num">0'+(step+1)+'</div><h2>'+s.n+'</h2><p class="why">'+s.why+'</p>';
   s.q.forEach(function(t,i){
    h+='<div class="q" role="group" aria-label="Question '+(i+1)+'"><p>'+t+'</p><div class="yn">'+
     '<button type="button" data-q="'+i+'" data-v="1" class="'+(A[step][i]===1?'on':'')+'" aria-pressed="'+(A[step][i]===1)+'">Yes</button>'+
@@ -421,6 +491,8 @@ footer .brand{font-size:13px}
  }
  function update(){
   var ok=A[step].every(function(v){return v!==null});
+  var n=0;A.forEach(function(a){a.forEach(function(v){if(v!==null)n++})});
+  $('pbar').style.width=(n/15*100)+'%';
   $('next').disabled=!ok;
   $('hint').textContent=ok?'':'Answer all three to continue.';
  }
@@ -448,7 +520,7 @@ footer .brand{font-size:13px}
 
 
  function radar(sc){
-  var cx=220,cy=160,R=104,r0=14,L=[['Strategy vs.','capacity'],['Key-person','dependency'],['Decision','velocity'],['Ownership','clarity'],['Trapped','knowledge']];
+  var cx=250,cy=172,R=122,r0=14,L=[['Strategy vs.','capacity'],['Key-person','dependency'],['Decision','velocity'],['Ownership','clarity'],['Trapped','knowledge']];
   var col={ok:'#3F7A5A',watch:'#B8873F',act:'#A3153F'};
   function pt(i,v,extra){var a=-Math.PI/2+i*2*Math.PI/5,r=(r0+(R-r0)*v/3)+(extra||0);return [cx+r*Math.cos(a),cy+r*Math.sin(a)]}
   var g='';
@@ -458,11 +530,13 @@ footer .brand{font-size:13px}
   sc.forEach(function(v,i){var p=pt(i,v);g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="10" fill="'+col[band(v).c]+'"/><text x="'+p[0]+'" y="'+(p[1]+4.5)+'" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fff">'+v+'</text>'});
   L.forEach(function(t,i){var q=pt(i,3,24),a=-Math.PI/2+i*2*Math.PI/5,anc=Math.abs(Math.cos(a))<.2?'middle':(Math.cos(a)>0?'start':'end'),y=q[1]+(i===0?-8:(Math.sin(a)>.5?6:-2));
    g+='<text x="'+q[0]+'" y="'+y+'" text-anchor="'+anc+'" font-size="13" fill="#2A1F2E" font-weight="500">'+t.map(function(l,k){return '<tspan x="'+q[0]+'" dy="'+(k?15:0)+'">'+l+'</tspan>'}).join('')+'</text>'});
-  return '<svg viewBox="0 0 440 330" role="img" aria-label="Radar chart of your five scores, each 0 to 3">'+g+'</svg>';
+  return '<svg viewBox="0 0 500 350" role="img" aria-label="Radar chart of your five scores, each 0 to 3">'+g+'</svg>';
  }
  function renderResults(){
   var sc=scores(), total=sc.reduce(function(a,b){return a+b},0), tb=tband(total);
   $('rtotal').textContent=total; $('rband').textContent=tb.l; $('rbtext').textContent=tb.t;
+  var mx=Math.max.apply(null,sc),hi=S.map(function(x,i){return i}).filter(function(i){return sc[i]===mx});
+  $('rverdict').textContent=mx===0?'Nothing is flagging right now.':(hi.length===5?'All five areas score '+mx+'. Start with the one that would cost you most.':(hi.length>2?'Pressure shows in '+hi.length+' areas at once.':'Your pressure sits mostly in '+hi.map(function(i){return S[i].n.toLowerCase()}).join(' and ')+'.'));
   var m='';for(var i=0;i<15;i++)m+='<i class="'+(i<total?'on':'')+'"></i>';$('rmeter').innerHTML=m;
   $('phtxt').textContent='5-Point Organizational Risk Scorecard results'+(info.name?' for '+info.name+(info.company?', '+info.company:''):'')+' · '+new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
   // chart
@@ -473,17 +547,18 @@ footer .brand{font-size:13px}
   var order=S.map(function(_,i){return i}).sort(function(a,b){return sc[b]-sc[a]||a-b});
   var top=sc[order[0]], tied=order.filter(function(i){return sc[i]===top});
   var lead=order[0], b0=band(top), s0=S[lead];
-  var st='<div class="start '+b0.c+'"><div class="k">'+(top===0?'Nothing is flagging':'Your highest area')+' · '+top+' of 3</div><h3>0'+(lead+1)+' '+s0.n+'</h3>'+
+  var st='<div class="start '+b0.c+'"><div class="k">'+(top===0?'Nothing is flagging':(tied.length>1?'Tied for highest':'Your highest area'))+' · '+top+' of 3</div><h3>0'+(lead+1)+' '+s0.n+'</h3>'+
    '<p class="sug">'+(top<=1?'No area scored above 1, so the risk is not showing up strongly right now. Keep an eye on this one as you grow. ':'')+s0.sug+'</p>'+
    '<div class="cols"><div><h4>Signs you may recognize</h4>'+li(s0.signs)+'</div><div><h4>First move</h4><div class="move">'+s0.move+'</div></div></div>'+
-   (tied.length>1?'<p class="tienote">Tied with '+tied.slice(1).map(function(i){return S[i].n}).join(' and ')+'. If two tie, choose the one that would cost you most this quarter, and do that first move this week.</p>':'')+'</div>';
+   (tied.length>1?'<p class="tienote">'+(tied.length===5?'All five areas scored '+top+'. This one is shown first. Start with whichever would cost you most this quarter, and do that first move this week.':'Tied with '+tied.slice(1).map(function(i){return S[i].n}).join(' and ')+'. Choose the one that would cost you most this quarter, and do that first move this week.')+'</p>':'')+'</div>';
   $('starts').innerHTML=st;
   // others
   var rest=order.slice(1), oh='';
   rest.forEach(function(i){var s=S[i],b=band(sc[i]);
-   oh+='<details class="dd"><summary><span>0'+(i+1)+' '+s.n+'</span><span class="tag '+b.c+'">'+b.l+'<em>'+sc[i]+'/3</em></span></summary><div class="body"><p class="sug">'+b.t+' '+s.sug+'</p>'+
+   oh+='<details class="dd"'+(sc[i]>=2&&rest.indexOf(i)<2?' open':'')+'><summary><span>0'+(i+1)+' '+s.n+'</span><span class="tag '+b.c+'">'+b.l+'<em>'+sc[i]+'/3</em></span></summary><div class="body"><p class="sug">'+b.t+' '+s.sug+'</p>'+
     '<div class="cols"><div><h4>Signs you may recognize</h4>'+li(s.signs)+'</div><div><h4>First move</h4><div class="move">'+s.move+'</div></div></div></div></details>'});
   $('others').innerHTML=oh;
+  $('smsg').value='I just took the 5-Point Organizational Risk Scorecard. It is 15 yes or no questions on where people and capacity could be slowing your company down. About three minutes: https://samuelngu.com/risk-scorecard';
  }
 
  // gate form
@@ -497,6 +572,7 @@ footer .brand{font-size:13px}
   d.scores=scores(); d.answers=[].concat.apply([],A).map(function(v){return v===1?1:0});
   btn.disabled=true; btn.textContent='Preparing your results...';
   function reveal(warn){info={name:d.firstName+' '+d.lastName,company:d.company,email:d.email};renderResults();$('savewarn').classList.toggle('hidden',!warn);go('res')}
+  if(!LIVE){reveal(false);return}
   fetch('/.netlify/functions/scorecard-live',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,s:r.status,j:j}})})
    .then(function(x){
