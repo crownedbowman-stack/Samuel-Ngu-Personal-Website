@@ -40,7 +40,7 @@ button,input,textarea{font:inherit}
   body.res{font-size:19px}
   #result:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:18px}
   #result>*{grid-column:1/-1;margin:0!important}
-  #result>.hero,#result>#splitcard,#result>#sharecard,#result>#deepcard{grid-column:span 1}
+  #result>.hero,#result>#splitcard{grid-column:span 1}
   #result .hero{display:flex;flex-direction:column;justify-content:center;padding:34px}
   #result #r-h{font-size:60px}
   #result .hero p{font-size:21px}
@@ -177,7 +177,7 @@ body.v-intro .wrap{padding-top:34px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   html,body{background:#fff}
   body{font-size:12.5px;zoom:.78}
-  #topbar,#band,#sharecard,#deepcard,#pdfrow,.bottom .btn,#result>p.note{display:none!important}
+  #topbar,#band,#sharecard,#pdfrow,.bottom .btn,#result>p.note{display:none!important}
   .printonly{display:block;font-size:12px;color:var(--gray);margin-top:6px}
   .wrap{max-width:none!important;padding:0!important}
   #result:not([hidden]){display:grid!important;grid-template-columns:1fr 1fr;gap:9px}
@@ -327,7 +327,7 @@ body.v-intro .wrap{padding-top:34px}
   <div class="full"><label for="em">Work email</label><input id="em" type="email" autocomplete="email"><div class="err" id="e-em"></div></div>
   <div class="full"><label for="co">Company</label><input id="co" autocomplete="organization"><div class="err" id="e-co"></div></div>
   <div class="full" style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty<input id="bf" tabindex="-1" autocomplete="off"></label></div>
-  <div class="full"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input id="cn" type="checkbox" style="width:auto;margin-top:5px"><span>Show me my results. I agree to receive occasional updates from Align360, such as webinar invitations and articles. I can unsubscribe at any time.</span></label><div class="err" id="e-cn"></div></div>
+  <div class="full"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input id="cn" type="checkbox" style="width:auto;margin-top:5px"><span>Also send me occasional updates from Align360, such as webinar invitations and articles. I can unsubscribe at any time.</span></label></div>
   <div class="full"><div class="err" id="e-form"></div><button class="btn" type="submit" id="gbtn">See my results</button></div>
 </form>
 <p class="note">We save your answers with your contact details so Samuel can follow up with you. They are not sold.</p>
@@ -490,12 +490,6 @@ body.v-intro .wrap{padding-top:34px}
   <label for="msg" style="position:absolute;left:-9999px">Message to share</label>
   <textarea id="msg"></textarea>
   <div class="row"><button class="btn alt" id="copy">Copy message</button><span class="note" id="copied" role="status"></span></div>
-</div>
-
-<div class="card" id="deepcard">
-  <h2>Go deeper on the people side</h2>
-  <p style="margin-bottom:12px">The free risk scorecard looks at capacity, ownership and knowledge in more detail.</p>
-  <div class="row"><a class="btn alt" href="https://samuelngu.com/scorecard">Take the risk scorecard</a></div>
 </div>
 
 <div class="row" id="pdfrow"><button class="btn alt" id="pdf" type="button">Save as PDF</button><button class="link" id="again">Start over</button></div>
@@ -767,7 +761,7 @@ body.v-intro .wrap{padding-top:34px}
     var sc=score(),ranked=sc.slice().sort(function(x,y){return x.p-y.p||x.k-y.k}),v=verdict(sc),o={};
     MQ.forEach(function(m){var x=val(m.k);o[m.k]=x?x.t:''});
     var areas={};sc.forEach(function(x){areas[x.a]=x.p});
-    return Object.assign({firstName:lead.fn,lastName:lead.ln,email:lead.em,company:lead.co,consent:true,'bot-field':lead.bf||'',industry:st.industry,verdict:v.k,weakestCause:ranked[0].a,areaScores:areas},o);
+    return Object.assign({firstName:lead.fn,lastName:lead.ln,email:lead.em,company:lead.co,consent:$('cn').checked,'bot-field':lead.bf||'',industry:st.industry,verdict:v.k,weakestCause:ranked[0].a,areaScores:areas},o);
   }
   function submitLead(p){
     return fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)})
@@ -807,8 +801,6 @@ body.v-intro .wrap{padding-top:34px}
       var bad=!f[k]||(k==='em'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f[k]));
       $('e-'+k).textContent=bad?msg[k]:'';if(bad)ok=false;
     });
-    $('e-cn').textContent=$('cn').checked?'':'Tick the box so we can show and send your results.';
-    if(!$('cn').checked)ok=false;
     $('e-form').textContent='';
     if(!ok)return;
     f.bf=$('bf').value;lead=f;
