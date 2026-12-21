@@ -65,7 +65,8 @@ exports.handler = async (event) => {
   if (!first || !last) return json(400, { error: 'Please add your first and last name.' });
   if (!company) return json(400, { error: 'Please add your company.' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(400, { error: 'Please enter a valid email.' });
-  if (d.consent !== 'yes' && d.consent !== true) return json(400, { error: 'Please tick the box so we can show and send your results.' });
+  // The updates box is optional. Results show either way; we only record consent when they tick it.
+  const consent = d.consent === 'yes' || d.consent === true;
 
   const industry = INDUSTRIES[d.industry];
   const verdict = VERDICTS[d.verdict];
@@ -87,8 +88,8 @@ exports.handler = async (event) => {
     'Full name': `${first} ${last}`,
     Email: email,
     Company: company,
-    'Consent to email': true,
-    'Consent date': new Date().toISOString(),
+    'Consent to email': consent,
+    'Consent date': consent ? new Date().toISOString() : undefined,
     Source: SOURCE,
     Status: 'New',
   };
