@@ -50,7 +50,8 @@ exports.handler = async (event) => {
 
   if (!name || !company || ((first || last) && !(first && last))) return json(400, { error: 'Please add your first name, last name and company.' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(400, { error: 'Please enter a valid email.' });
-  if (d.consent !== 'yes' && d.consent !== true) return json(400, { error: 'Please tick the box so we can show and send your results.' });
+  // The updates box is optional. Results show either way; we only record consent when they tick it.
+  const consent = d.consent === 'yes' || d.consent === true;
 
   // Scores: five integers 0 to 3. Recompute the total here rather than trusting the page.
   const scores = Array.isArray(d.scores) ? d.scores.map((n) => Math.max(0, Math.min(3, parseInt(n, 10) || 0))) : [];
@@ -69,8 +70,8 @@ exports.handler = async (event) => {
     'Full name': name,
     Email: email,
     Company: company,
-    'Consent to email': true,
-    'Consent date': new Date().toISOString(),
+    'Consent to email': consent,
+    'Consent date': consent ? new Date().toISOString() : undefined,
     Source: SOURCE,
     Status: 'New',
   };
