@@ -356,7 +356,7 @@ footer .brand{font-size:13px}
      <label class="f">Work email<input type="email" name="email" autocomplete="email"></label>
      <label class="f">Company<input type="text" name="company" autocomplete="organization"></label>
      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></div>
-     <label class="chk"><input type="checkbox" name="consent"><span>Show me my results. I agree to receive occasional updates from Align360, such as webinar invitations and articles. I can unsubscribe at any time.</span></label>
+     <label class="chk"><input type="checkbox" name="consent"><span>Also send me occasional updates from Align360, such as webinar invitations and articles. I can unsubscribe at any time.</span></label>
      <div class="err" id="gerr" role="alert"></div>
      <button class="btn mag" type="submit" id="gbtn">Show my results</button>
      <p class="micro">We save your answers with your contact details so Samuel can follow up with you. They are not sold.</p>
@@ -568,7 +568,6 @@ footer .brand{font-size:13px}
   var d={firstName:f.firstName.value.trim(),lastName:f.lastName.value.trim(),email:f.email.value.trim(),company:f.company.value.trim(),consent:f.consent.checked,'bot-field':f['bot-field'].value};
   if(!d.firstName||!d.lastName||!d.company){err.textContent='Please add your first name, last name and company.';return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)){err.textContent='Please enter a valid email.';return}
-  if(!d.consent){err.textContent='Please tick the box so we can show and send your results.';return}
   d.scores=scores(); d.answers=[].concat.apply([],A).map(function(v){return v===1?1:0});
   btn.disabled=true; btn.textContent='Preparing your results...';
   function reveal(warn){info={name:d.firstName+' '+d.lastName,company:d.company,email:d.email};renderResults();$('savewarn').classList.toggle('hidden',!warn);go('res')}
